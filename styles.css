@@ -675,6 +675,20 @@ button { font: inherit; color: inherit; }
 .ia-cols p { margin: 0; }
 .caso-tablet { max-width: 1052px; padding: 14px; margin: 0 auto; }
 .caso-tablet .ba { border-radius: 12px; }
+.caso-tablet .ba img, .captura-vista img { filter: url(#nitidez-captura); }
+.captura-dlg {
+  border: 0; border-radius: 18px; padding: 16px; color: var(--hueso); background: var(--asfalto);
+  width: min(calc(100% - 24px), 1056px); max-height: calc(100% - 24px);
+}
+.captura-dlg::backdrop { background: rgba(0, 0, 0, .78); }
+.captura-cab, .captura-pie { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.captura-cab { justify-content: space-between; margin-bottom: 12px; }
+.captura-cab .btn, .captura-pie .btn { padding: 7px 16px; font-size: 15px; }
+.captura-vista { max-height: 65dvh; overflow: auto; background: #000; }
+.captura-vista img { width: 100%; height: auto; }
+.captura-vista.zoom img { width: 1024px; max-width: none; }
+.captura-pie { margin-top: 12px; }
+.captura-pie a { color: var(--naranja); }
 @media (max-width: 760px) { .caso-tablet { padding: 8px; } }
 .capturas-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 12px; font-size: 15px; }
 .capturas-links a { padding: 8px 16px; border: 1px solid var(--gris); border-radius: 999px; }

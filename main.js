@@ -210,6 +210,42 @@ $$('.pills[data-filtra]').forEach((grupo) => {
   }));
 })();
 
+/* ── Ampliación de capturas de casos ────────────────────────── */
+(function ampliarCaptura() {
+  const dialogo = $('.captura-dlg');
+  if (!dialogo || typeof dialogo.showModal !== 'function') return;
+
+  const vista = $('.captura-vista', dialogo);
+  const titulo = $('#captura-titulo', dialogo);
+  const zoom = $('[data-zoom]', dialogo);
+  const original = $('[data-original]', dialogo);
+  const imagen = new Image();
+  imagen.width = 1024;
+  imagen.height = 600;
+  vista.append(imagen);
+
+  function ajustarZoom(ampliado) {
+    vista.classList.toggle('zoom', ampliado);
+    zoom.textContent = ampliado ? 'Ajustar a la pantalla' : 'Acercar';
+    const x = ampliado ? (vista.scrollWidth - vista.clientWidth) / 2 : 0;
+    const y = ampliado ? (vista.scrollHeight - vista.clientHeight) / 2 : 0;
+    vista.scrollTo(x, y);
+  }
+
+  $$('[data-captura]').forEach((enlace) => enlace.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    titulo.textContent = enlace.dataset.captura;
+    imagen.alt = 'Captura del radio · ' + enlace.dataset.captura;
+    imagen.src = enlace.href;
+    original.href = enlace.href;
+    ajustarZoom(false);
+    dialogo.showModal();
+  }));
+
+  zoom.addEventListener('click', () => ajustarZoom(!vista.classList.contains('zoom')));
+})();
+
 /* ── Guías: se abren aquí mismo ───────────────────────────── */
 $$('[data-guia]').forEach((b) => {
   const dlg = document.getElementById(b.dataset.guia);

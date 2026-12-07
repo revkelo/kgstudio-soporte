@@ -376,6 +376,11 @@ for k, n, dd, antes, despues, texto in A.CASOS:
   </div>
 </section>
 <div class="sec sec-pegada comp"><div class="wrap">
+  <svg class="iconos" width="0" height="0" aria-hidden="true">
+    <filter id="nitidez-captura" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="0 -.125 0 -.125 1.5 -.125 0 -.125 0" edgeMode="duplicate" preserveAlpha="true"/>
+    </filter>
+  </svg>
   <div class="tablet caso-tablet">
     <div class="ba" style="--corte:52%">
       {foto(despues, f'Radio del {n} después del trabajo', 'ba-despues', lazy=False, sizes=FOTO_CASO, detalle=True)}
@@ -387,9 +392,20 @@ for k, n, dd, antes, despues, texto in A.CASOS:
   </div>
   <p class="comp-texto" id="compTexto">{texto}</p>
   <div class="capturas-links">
-    <a class="link" href="{ruta_foto(antes, detalle=True)}">Ampliar el antes</a>
-    <a class="link" href="{ruta_foto(despues, detalle=True)}">Ampliar el después</a>
+    <a class="link" href="{ruta_foto(antes, detalle=True)}" data-captura="Antes">Ampliar el antes</a>
+    <a class="link" href="{ruta_foto(despues, detalle=True)}" data-captura="Después">Ampliar el después</a>
   </div>
+  <dialog class="captura-dlg" aria-labelledby="captura-titulo">
+    <div class="captura-cab">
+      <h2 class="k" id="captura-titulo">Captura del radio</h2>
+      <form method="dialog"><button class="btn" autofocus>Cerrar</button></form>
+    </div>
+    <div class="captura-vista" tabindex="0" role="region" aria-label="Captura desplazable"></div>
+    <div class="captura-pie">
+      <button type="button" class="btn" data-zoom>Acercar</button>
+      <a class="link" data-original>Abrir imagen original</a>
+    </div>
+  </dialog>
   <dl class="hechos">{"".join(f'<div><dt class="mono">{a}</dt><dd class="k">{b}</dd></div>' for a, b in c['hechos'])}</dl>
 </div></div>
 {bloque_lista('El trabajo', 'Lo que hice.', c['hice'], oscuro=True)}
