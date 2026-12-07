@@ -198,8 +198,10 @@ $$('.pills[data-filtra]').forEach((grupo) => {
       x.setAttribute('aria-pressed', String(x === b));
     });
     const n = b.dataset.nombre;
+    antes.srcset = b.dataset.antesSrcset;
     antes.src = b.dataset.antes;
     antes.alt = `Radio del ${n} antes: pantalla de fábrica`;
+    despues.srcset = b.dataset.despuesSrcset;
     despues.src = b.dataset.despues;
     despues.alt = `Radio del ${n} después del trabajo`;
     texto.innerHTML = b.dataset.texto;

@@ -4,25 +4,32 @@ Comparte cabecera, menú, pie y botones con la página de inicio (sitio_comun)
 y reutiliza los textos de inicio.py para que no se desincronicen.
 Uso: python paginas.py   (regenera también index.html)
 """
-import os, json
 import inicio as A
 from sitio_comun import *
 
 HOY = '2026-12-07'
-NEGOCIO = {'@id': 'https://kgstudio.top/#kgstudio'}
-KEVIN = {'@id': 'https://kgstudio.top/#kevin'}
+FIRMA = f'<a href="https://kgstudio.top/#kevin" rel="author">Kevin Gonzalez</a> · ingeniero de sistemas · <time datetime="{HOY}">7 dic 2026</time>'
+FICHAS = {'/': (A.TITLE, A.DESC, ['estilo-grafito.jpg', 'torre-ventilador.jpg'])}
 
 
-def documento(url, titulo, desc, cuerpo, migas, extra_ld=(), og_img='/og.png', tipo='website', *, mensaje):
+def documento(url, titulo, desc, cuerpo, migas, entidad, *, mensaje, imagenes, imagen_alt, tipo='website'):
     assert len(desc) <= 160, (url, len(desc))
     assert len(titulo) <= 70, (url, len(titulo))
-    lds = '\n'.join(ld(x) for x in [migas_ld(migas), *extra_ld])
+    canonica = BASE + url
+    FICHAS[url] = (titulo, desc, imagenes)
+    migas_obj = {'@id': canonica + '#migas', **migas_ld(migas)}
+    pagina = {'@type': 'WebPage', '@id': canonica + '#pagina', 'url': canonica,
+              'name': titulo, 'description': desc, 'inLanguage': 'es-CO',
+              'isPartOf': SITIO, 'publisher': NEGOCIO, 'breadcrumb': {'@id': migas_obj['@id']},
+              'primaryImageOfPage': {'@type': 'ImageObject', 'contentUrl': BASE + ruta_foto(imagenes[0])},
+              'mainEntity': {'@id': entidad['@id']}}
+    lds = ld({'@context': 'https://schema.org', '@graph': [migas_obj, pagina, entidad]})
     return f'''<!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>{titulo}</title>
+<title>{E(titulo)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{BASE}{url}">
 <meta name="author" content="Kevin Gonzalez">
@@ -34,20 +41,18 @@ def documento(url, titulo, desc, cuerpo, migas, extra_ld=(), og_img='/og.png', t
 <meta property="og:site_name" content="Reinicia · kgstudio">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="{BASE}{og_img}">
+{portada_social(imagenes[0], imagen_alt)}
 <meta property="og:locale" content="es_CO">
-<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121214">
 <link rel="icon" href="{FAVICON}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+{FUENTES}
 <link rel="stylesheet" href="/styles.css">
 {lds}
 </head>
 <body class="interna">
 
 <a class="skip" href="#contenido">Ir al contenido</a>
+{ICONOS}
 {topbar}
 {nav}
 
@@ -66,7 +71,8 @@ def documento(url, titulo, desc, cuerpo, migas, extra_ld=(), og_img='/og.png', t
 '''.replace(f'data-msg="{E(MSG)}"', f'data-msg="{E(mensaje)}"')
 
 
-def pag_hero(migas, kicker, h1, lead, chips, boton, foto_html, nota='Te digo el valor antes de tocarlo.'):
+def pag_hero(migas, kicker, h1, lead, chips, boton, foto_html, nota='Te digo el valor antes de tocarlo.', *, pie_foto=''):
+    leyenda = f'<figcaption>{pie_foto}</figcaption>' if pie_foto else ''
     return f'''<section class="pag-hero">
   <div class="wrap">
     {migas_html(migas)}
@@ -78,7 +84,7 @@ def pag_hero(migas, kicker, h1, lead, chips, boton, foto_html, nota='Te digo el 
         <div class="chips">{"".join(f'<span class="chip">{c}</span>' for c in chips)}</div>
         <div class="ctas">{boton}<span class="pag-nota">{nota}</span></div>
       </div>
-      <div class="pag-foto">{foto_html}</div>
+      <figure class="pag-foto">{foto_html}{leyenda}</figure>
     </div>
   </div>
 </section>'''
@@ -124,9 +130,9 @@ def bloque_mas(titulo, enlaces):
 
 
 def servicio_ld(url, nombre, desc, tipo):
-    return {'@context': 'https://schema.org', '@type': 'Service', '@id': BASE + url + '#servicio', 'name': nombre,
+    return {'@type': 'Service', '@id': BASE + url + '#servicio', 'name': nombre,
             'serviceType': tipo, 'description': desc, 'url': BASE + url, 'provider': NEGOCIO,
-            'areaServed': {'@type': 'City', 'name': 'Bogotá'}}
+            'areaServed': COBERTURA, 'availableLanguage': 'es'}
 
 
 SERV_PC = [('Computador', 'Mantenimiento de portátil', '/mantenimiento-portatil/'),
@@ -178,7 +184,7 @@ for k, t, src, alt, chips, h3, p, lista, msg in A.PCS:
     x = PC_EXTRA[k]
     migas = [INICIO, ('Computadores', '/#computadores'), (t, x['url'])]
     cuerpo = '\n'.join([
-        pag_hero(migas, x['kicker'], x['h1'], p, chips, wa('btn btn-lg', 'Pedir por WhatsApp', msg, alt='Pedir por correo'), foto(src, alt, lazy=False)),
+        pag_hero(migas, x['kicker'], x['h1'], p, chips, wa('btn btn-lg', 'Pedir por WhatsApp', msg, alt='Pedir por correo'), foto(src, alt, lazy=False, sizes=FOTO_COLUMNA)),
         bloque_lista('Señales', '¿Te suena alguna?', x['senales']),
         bloque_lista('Qué incluye', h3, lista, intro='Todo esto entra en el servicio. Si encuentro algo más, te lo digo y tú decides.'),
         bloque_pasos('Cuatro pasos.', PC_PASOS),
@@ -186,7 +192,8 @@ for k, t, src, alt, chips, h3, p, lista, msg in A.PCS:
         bloque_mas('Otros servicios', [s for s in SERV_PC if s[2] != x['url']] + [SERV_RAD[0]]),
     ])
     PAGINAS[x['url']] = documento(x['url'], x['titulo'], x['desc'], cuerpo, migas,
-                                  [servicio_ld(x['url'], x['h1'], x['desc'], 'Mantenimiento de computadores')], mensaje=msg)
+                                  servicio_ld(x['url'], x['h1'], x['desc'], 'Mantenimiento de computadores'),
+                                  mensaje=msg, imagenes=[src], imagen_alt=alt)
 
 # ── Radios ─────────────────────────────────────────────────────────────
 RADIOS = [
@@ -205,7 +212,7 @@ RADIOS = [
               ('¿Hay que desmontar el radio?', 'No. Lo hago desde la pantalla, en el parqueadero.'),
               ('¿Y si el radio no prende para nada?', 'Ahí hay que mirarlo primero. Te digo si se puede recuperar antes de cobrarte.')]),
     dict(url='/radio-android/android-auto-carplay-inalambrico/', nombre='Android Auto y CarPlay inalámbrico',
-         titulo='Android Auto y CarPlay inalámbrico en radio Android | Reinicia',
+         titulo='Android Auto y CarPlay inalámbricos en Bogotá | Reinicia',
          desc='Activo Android Auto y CarPlay inalámbrico en el radio Android de tu carro, en Bogotá. Te digo antes si tu radio y tu celular son compatibles.',
          h1='Android Auto y CarPlay inalámbrico en tu radio', kicker='Radio del carro · conexión',
          lead='Que el celular se conecte solo al subirte, sin cable. En la mayoría de radios Android la app ya está: falta activarla y configurarla bien.',
@@ -219,7 +226,7 @@ RADIOS = [
               ('¿Funciona con iPhone y con Android?', 'Sí: CarPlay para iPhone y Android Auto para Android, si el radio trae las dos opciones.'),
               ('¿Hay que desmontar el radio?', 'No. Se hace desde la pantalla.')]),
     dict(url='/radio-android/personalizar-pantalla/', nombre='Personalizar la pantalla del radio',
-         titulo='Personalizar la pantalla del radio Android | Reinicia',
+         titulo='Personalizar radio Android de carro en Bogotá | Reinicia',
          desc='Pantalla de inicio nueva para tu radio Android: el logo de tu carro, letra grande y en español. Escoge entre 11 estilos. Bogotá, sin desmontar.',
          h1='Personalizar la pantalla del radio Android', kicker='Radio del carro · personalización',
          lead='Un inicio hecho para tu carro: hora grande, accesos a lo que sí usas y todo en español. Si tu radio lo permite, también el logo al encender.',
@@ -251,7 +258,7 @@ for r in RADIOS:
   <div class="galeria galeria-mini">{"".join(f'<figure>{foto("estilo-" + f + ".jpg", "Estilo " + n)}<figcaption class="k">{n}</figcaption></figure>' for f, n in A.EST[:4])}</div>
   <p><a class="btn" href="/estilos-de-pantalla/">Ver los 11 estilos</a></p></div></section>'''
     cuerpo = '\n'.join(x for x in [
-        pag_hero(migas, r['kicker'], r['h1'], r['lead'], r['chips'], wa('btn btn-lg', 'Pedir por WhatsApp', r['msg'], alt='Pedir por correo'), foto(r['src'], r['alt'], lazy=False)),
+        pag_hero(migas, r['kicker'], r['h1'], r['lead'], r['chips'], wa('btn btn-lg', 'Pedir por WhatsApp', r['msg'], alt='Pedir por correo'), foto(r['src'], r['alt'], 'captura', lazy=False, sizes=FOTO_COLUMNA)),
         bloque_lista('Lo que necesitas' if 'inalambrico' in r['url'] else ('Lo que te queda' if 'personalizar' in r['url'] else 'Señales'),
                      'Antes de empezar.' if 'inalambrico' in r['url'] else ('Así queda.' if 'personalizar' in r['url'] else '¿Te suena alguna?'), r['senales']),
         extra,
@@ -262,19 +269,22 @@ for r in RADIOS:
         bloque_mas('Otros servicios de radio', [s for s in SERV_RAD if s[2] != r['url']] + [('Casos', 'Caso Renault Sandero', '/casos/renault-sandero/')]),
     ] if x)
     PAGINAS[r['url']] = documento(r['url'], r['titulo'], r['desc'], cuerpo, migas,
-                                  [servicio_ld(r['url'], r['nombre'], r['desc'], 'Instalación y configuración de radios Android de carro')], mensaje=r['msg'])
+                                  servicio_ld(r['url'], r['nombre'], r['desc'], 'Configuración de radios Android de carro'),
+                                  mensaje=r['msg'], imagenes=[r['src']], imagen_alt=r['alt'])
 
 # ── IA Box ─────────────────────────────────────────────────────────────
 u = '/ia-box/'
 migas = [INICIO, ('Radios de carro', '/#radios'), ('IA Box', u)]
 msg = A.RAD[3][4]
+ia_foto = 'ia-box.jpg'
+ia_alt = 'Ilustración de una IA Box conectada al puerto USB del tablero de un carro'
 desc = 'Configuro tu IA Box para usar apps en la pantalla de fábrica de tu carro en Bogotá. Tú compras la caja. Reviso la compatibilidad contigo.'
 cuerpo = '\n'.join([
     pag_hero(migas, 'Radio del carro · IA Box', 'IA Box: YouTube y apps en la pantalla de tu carro',
              'Una IA Box compatible te permite usar apps Android en la pantalla de fábrica. Tú compras la caja donde quieras y yo la configuro.',
              ['Tú la compras', 'Yo la configuro', 'Sin tocar el radio'], wa('btn btn-lg', 'Configurar mi IA Box', msg, alt='Pedir por correo'),
-             foto('estilo-grafito.jpg', 'Diseño de ejemplo de una pantalla de carro', lazy=False),
-             nota='Antes de comprarla te digo si sirve en tu carro.'),
+             foto(ia_foto, ia_alt, lazy=False, sizes=FOTO_COLUMNA),
+             nota='Antes de comprarla te digo si sirve en tu carro.', pie_foto='Imagen ilustrativa generada con IA.'),
     f'''<section class="sec"><div class="wrap ia-explica">
   {head('Qué es', 'Un Android que se conecta por el USB.')}
   <div class="ia-cols">
@@ -297,15 +307,25 @@ cuerpo = '\n'.join([
     bloque_mas('Otros servicios de radio', [s for s in SERV_RAD if s[2] != u]),
 ])
 PAGINAS[u] = documento(u, 'IA Box: configuración para CarPlay de fábrica en Bogotá | Reinicia', desc, cuerpo, migas,
-                       [servicio_ld(u, 'Configuración de IA Box para CarPlay y Android Auto', desc, 'Configuración de adaptadores para radios de carro')], mensaje=msg)
+                       servicio_ld(u, 'Configuración de IA Box para CarPlay y Android Auto', desc, 'Configuración de adaptadores para radios de carro'),
+                       mensaje=msg, imagenes=[ia_foto], imagen_alt=ia_alt)
 
 # ── Catálogo de estilos ────────────────────────────────────────────────
 u = '/estilos-de-pantalla/'
 migas = [INICIO, ('Radios de carro', '/#radios'), ('Estilos de pantalla', u)]
 msg = A.RAD[2][4]
-gal = ''.join(f'''<figure class="est-cat">{foto("estilo-" + f + ".jpg", "Estilo de pantalla " + n + " para radio Android", lazy=i > 3)}
-  <figcaption><span class="mono">Estilo {i + 1:02d}</span><b class="k">{n}</b>{wa("link-o", "Quiero este →", "Hola Kevin, me gustó el estilo " + n + " para la pantalla del radio de mi carro.", alt="Pedir por correo →", icono=False)}</figcaption></figure>'''
-              for i, (f, n) in enumerate(A.EST))
+def estilo_cat(i, slug, nombre):
+    src = f'estilo-{slug}.jpg'
+    imagen = foto(src, f'Estilo de pantalla {nombre} para radio Android', lazy=i > 0, sizes=FOTO_GALERIA)
+    boton = wa('link-o', 'Quiero este →', f'Hola Kevin, me gustó el estilo {nombre} para la pantalla del radio de mi carro.',
+               alt='Pedir por correo →', icono=False)
+    return f'''<figure class="est-cat">
+  <a class="ampliar-estilo" href="{ruta_foto(src)}" aria-label="Ampliar {E(nombre)}">{imagen}</a>
+  <figcaption><span class="mono">Estilo {i + 1:02d}</span><b class="k">{nombre}</b>{boton}</figcaption>
+</figure>'''
+
+
+gal = ''.join(estilo_cat(i, slug, nombre) for i, (slug, nombre) in enumerate(A.EST))
 desc = 'Catálogo de estilos de pantalla para radio Android de carro: 11 diseños de inicio. Escoge uno y lo adapto a tu radio en Bogotá.'
 cuerpo = f'''<section class="pag-hero pag-hero-corto">
   <div class="wrap">{migas_html(migas)}
@@ -315,10 +335,13 @@ cuerpo = f'''<section class="pag-hero pag-hero-corto">
   </div>
 </section>
 <div class="sec sec-pegada"><div class="wrap"><div class="galeria">{gal}</div></div></div>'''
-PAGINAS[u] = documento(u, 'Estilos de pantalla para radio Android | Reinicia', desc, cuerpo, migas, [{
-    '@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Estilos de pantalla para radio Android', 'url': BASE + u,
-    'about': {'@id': BASE + '/radio-android/personalizar-pantalla/#servicio'},
-    'hasPart': [{'@type': 'ImageObject', 'name': n, 'contentUrl': f'{BASE}/img/estilo-{f}.jpg'} for f, n in A.EST]}], mensaje=msg)
+PAGINAS[u] = documento(u, 'Estilos de pantalla para radio Android | Reinicia', desc, cuerpo, migas, {
+    '@type': 'ItemList', '@id': BASE + u + '#estilos', 'name': 'Estilos de pantalla para radio Android',
+    'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': {
+        '@type': 'ImageObject', 'name': n, 'contentUrl': BASE + ruta_foto(f'estilo-{f}.jpg')}}
+        for i, (f, n) in enumerate(A.EST, 1)]},
+    mensaje=msg, imagenes=[f'estilo-{f}.jpg' for f, _ in A.EST],
+    imagen_alt='Cian futurista, diseño de ejemplo de una pantalla para radio Android')
 
 # ── Casos ──────────────────────────────────────────────────────────────
 CASOS = {
@@ -347,28 +370,35 @@ for k, n, dd, antes, despues, texto in A.CASOS:
   <div class="wrap">{migas_html(migas)}
     <span class="mono o">Caso de estudio</span><h1 class="k">{c['h1']}</h1>
     <p class="pag-lead">{c['lead']}</p>
+    <p class="firma mono">{FIRMA}</p>
     {wa('btn principal-wa', 'Preguntar por mi radio', msg, alt='Preguntar por correo')}
   </div>
 </section>
 <div class="sec sec-pegada comp"><div class="wrap">
   <div class="tablet caso-tablet">
     <div class="ba" style="--corte:52%">
-      <img class="ba-despues" src="/img/{despues}" alt="Radio del {n} después del trabajo" width="800" height="469" fetchpriority="high">
-      <img class="ba-antes" src="/img/{antes}" alt="Radio del {n} antes: pantalla de fábrica" width="800" height="469">
+      {foto(despues, f'Radio del {n} después del trabajo', 'ba-despues', lazy=False, sizes=FOTO_CASO)}
+      {foto(antes, f'Radio del {n} antes del trabajo', 'ba-antes', lazy=False, sizes=FOTO_CASO, alta=False)}
       <span class="ba-linea" aria-hidden="true"><i>⇆</i></span>
       <span class="tag">Antes</span><span class="tag d">Después</span>
       <input class="ba-rango" type="range" min="0" max="100" value="52" aria-label="Mover para comparar antes y después">
     </div>
   </div>
   <p class="comp-texto" id="compTexto">{texto}</p>
+  <div class="capturas-links">
+    <a class="link" href="{ruta_foto(antes)}">Abrir captura del antes</a>
+    <a class="link" href="{ruta_foto(despues)}">Abrir captura del después</a>
+  </div>
   <dl class="hechos">{"".join(f'<div><dt class="mono">{a}</dt><dd class="k">{b}</dd></div>' for a, b in c['hechos'])}</dl>
 </div></div>
 {bloque_lista('El trabajo', 'Lo que hice.', c['hice'], oscuro=True)}
 {bloque_mas('¿Quieres algo así?', [c['servicio'], ('Catálogo', 'Estilos de pantalla', '/estilos-de-pantalla/')] + [(('Casos', 'Caso ' + o['nombre'], o['url'])) for kk, o in CASOS.items() if kk != k])}'''
-    PAGINAS[c['url']] = documento(c['url'], f'Caso {n}: radio Android antes y después | Reinicia', c['desc'], cuerpo, migas, [{
-        '@context': 'https://schema.org', '@type': 'Article', 'headline': c['h1'], 'description': c['desc'],
-        'image': [f'{BASE}/img/{despues}', f'{BASE}/img/{antes}'], 'author': KEVIN, 'publisher': NEGOCIO,
-        'datePublished': HOY, 'dateModified': HOY, 'mainEntityOfPage': BASE + c['url']}], mensaje=msg)
+    PAGINAS[c['url']] = documento(c['url'], f'Caso {n}: radio Android antes y después | Reinicia', c['desc'], cuerpo, migas, {
+        '@type': 'Article', '@id': BASE + c['url'] + '#caso', 'headline': c['h1'], 'description': c['desc'], 'inLanguage': 'es-CO',
+        'image': [BASE + ruta_foto(f) for f in (despues, antes)], 'author': KEVIN, 'publisher': NEGOCIO,
+        'datePublished': HOY, 'dateModified': HOY, 'mainEntityOfPage': {'@id': BASE + c['url'] + '#pagina'},
+        'about': {'@id': BASE + c['servicio'][2] + '#servicio'}},
+        mensaje=msg, imagenes=[despues, antes], imagen_alt=f'Radio del {n} después del trabajo', tipo='article')
 
 # ── Guías como artículos ───────────────────────────────────────────────
 TIPOS = [
@@ -402,7 +432,7 @@ def tipo_html(n, v, nivel, que, si, no, oferta):
             f'<p class="tipo-oferta"><b>Lo que te ofrezco:</b> {oferta}</p></section>')
 GUIA_EXTRA = {0: '<div class="tipos">' + ''.join(tipo_html(*t) for t in TIPOS) + '</div>'
     + '<h2 class="k">¿Cómo sé cuál tengo?</h2><ul class="pistas">'
-    + '<li><b>Busca la Play Store.</b> Si el radio la tiene, o en Ajustes dice "Android", es un radio Android.</li>'
+    + '<li><b>Busca la Play Store.</b> Si el radio puede abrir la Play Store con el celular desconectado, ejecuta Android en el propio radio.</li>'
     + '<li><b>Mira el menú.</b> Si vino con el carro y tiene el logo y los menús de la marca, casi siempre es nativo.</li>'
     + '<li><b>Desconecta el celular.</b> Si lo que usas desaparece al quitar el cable, era Android Auto o CarPlay.</li></ul>'
     + '<p>Si no estás seguro, mándame una foto de la pantalla por WhatsApp y te digo cuál es.</p>'}
@@ -414,6 +444,28 @@ GUIA_DESC = [
     'Las 5 causas más comunes de que un portátil se caliente y se apague, y cuáles se arreglan con un mantenimiento.',
     'Cada cuánto hacerle mantenimiento a un computador, cada cuánto cambiar la pasta térmica y las señales de que ya toca.',
 ]
+GUIA_RESPUESTAS = [
+    'Un radio Android admite cambios en su pantalla de inicio. Un radio original de fábrica suele ofrecer solo los ajustes de su menú. Android Auto y CarPlay conservan su propio diseño.',
+    'La versión que aparece en Ajustes puede estar alterada. Comprueba el nivel de API del sistema. Android 8.0 usa API 26, Android 8.1 usa API 27 y Android 12 usa API 31 (32 para Android 12L).',
+    'Para configurar Android Auto sin cable, revisa primero que el celular tenga Android 11 o posterior y que el radio tenga Wi-Fi de 5 GHz y una aplicación compatible. Después empareja el celular y activa la conexión inalámbrica en esa aplicación.',
+    'Un portátil puede apagarse por polvo, pasta térmica reseca, un ventilador dañado, rejillas tapadas o procesos que lo mantienen bajo carga. Si se apaga repetidamente, deja que se enfríe y solicita una revisión.',
+    'Una limpieza interna anual es un punto de partida. Si hay mucho polvo o mascotas, revisa el equipo a los seis meses. Adelanta la revisión si sube la temperatura o cambia el ruido del ventilador.',
+]
+
+GUIA_ALT = [
+    'Pantalla de inicio personalizada con un Renault Sandero rojo',
+    'Interfaz de fábrica de un radio Android de carro',
+    'Pantalla del radio de la Nissan Frontier con accesos a Android Auto y CarPlay',
+    'Manos revisando el disipador de un computador',
+    'Interior de un portátil durante una revisión de hardware',
+]
+
+GUIA_SERVICIO = [SERV_RAD[2], SERV_RAD[0], SERV_RAD[1], SERV_PC[0], SERV_PC[1]]
+GUIA_FUENTES = {
+    1: '<p><a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels">Ver la tabla oficial de versiones y niveles de API de Android</a>.</p>',
+    2: '<p><a href="https://support.google.com/androidauto/answer/6348019?hl=es-419">Consultar los requisitos de Android Auto en la ayuda de Google</a>.</p>',
+}
+
 for i, (cat, et, t, src, ps) in enumerate(A.GUIAS):
     u = A.GUIA_URL[i]
     msg = f'Hola Kevin, leí la guía «{t}» y quiero preguntar por mi caso.'
@@ -423,20 +475,26 @@ for i, (cat, et, t, src, ps) in enumerate(A.GUIAS):
     cuerpo = f'''<article class="articulo">
   <header class="pag-hero pag-hero-corto"><div class="wrap angosto">{migas_html(migas)}
     <span class="chip">{et}</span><h1 class="k">{t}</h1>
-    <p class="firma mono">Kevin Gonzalez · ingeniero de sistemas · <time datetime="{HOY}">7 dic 2026</time></p>
+    <p class="firma mono">{FIRMA}</p>
     {wa('btn principal-wa', 'Pregúntame por tu caso', msg, alt='Preguntar por correo')}
   </div></header>
   <div class="wrap angosto prosa">
-    {foto(src, t, 'art-foto', lazy=False)}
+    <p class="respuesta">{GUIA_RESPUESTAS[i]}</p>
+    {foto(src, GUIA_ALT[i], 'art-foto', sizes=FOTO_ARTICULO)}
+    <h2 class="k">{('Qué puedes cambiar', 'Cómo comprobarlo', 'Pasos para conectarlo', 'Qué revisar', 'Cuándo adelantar la revisión')[i]}</h2>
     {"".join(f"<p>{x}</p>" for x in ps)}
+{GUIA_FUENTES.get(i, '')}
 {GUIA_EXTRA.get(i, "")}
   </div>
 </article>
-{bloque_mas('Sigue leyendo', otras + rel[:2])}'''
-    PAGINAS[u] = documento(u, t + ' | Reinicia', GUIA_DESC[i], cuerpo, migas, [{
-        '@context': 'https://schema.org', '@type': 'Article', 'headline': t, 'description': GUIA_DESC[i],
-        'image': f'{BASE}/img/{src}', 'author': KEVIN, 'publisher': NEGOCIO,
-        'datePublished': HOY, 'dateModified': HOY, 'mainEntityOfPage': BASE + u}], tipo='article', mensaje=msg)
+{bloque_mas('Sigue leyendo', otras + [GUIA_SERVICIO[i]] + [s for s in rel if s != GUIA_SERVICIO[i]][:1])}'''
+    PAGINAS[u] = documento(u, t + ' | Reinicia', GUIA_DESC[i], cuerpo, migas, {
+        '@type': 'Article', '@id': BASE + u + '#articulo', 'headline': t, 'description': GUIA_DESC[i],
+        'image': BASE + ruta_foto(src), 'author': KEVIN, 'publisher': NEGOCIO,
+        'datePublished': HOY, 'dateModified': HOY, 'mainEntityOfPage': {'@id': BASE + u + '#pagina'},
+        'inLanguage': 'es-CO', 'about': {'@id': BASE + GUIA_SERVICIO[i][2] + '#servicio'},
+        'abstract': GUIA_RESPUESTAS[i]},
+        tipo='article', mensaje=msg, imagenes=[src], imagen_alt=GUIA_ALT[i])
 
 # ── Escribir ───────────────────────────────────────────────────────────
 for u, html_txt in PAGINAS.items():
@@ -444,8 +502,36 @@ for u, html_txt in PAGINAS.items():
     os.makedirs(d, exist_ok=True)
     open(d + '/index.html', 'w', encoding='utf-8', newline='\n').write(html_txt)
 
-urls = ['/'] + list(PAGINAS)
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    f'  <url><loc>{BASE}{x}</loc><lastmod>{HOY}</lastmod></url>\n' for x in urls) + '</urlset>\n'
-open(REPO + 'sitemap.xml', 'w', encoding='utf-8', newline='\n').write(sm)
-print(len(PAGINAS), 'páginas')
+sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+for url, (_, _, imagenes) in FICHAS.items():
+    sm.append(f'  <url><loc>{BASE}{url}</loc><lastmod>{HOY}</lastmod>')
+    sm.extend(f'    <image:image><image:loc>{BASE}{ruta_foto(src)}</image:loc></image:image>' for src in imagenes)
+    sm.append('  </url>')
+sm.append('</urlset>')
+Path(REPO, 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8', newline='\n')
+
+llms = [
+    '# Reinicia',
+    '',
+    '> Reinicia es el servicio de kgstudio de mantenimiento de computadores y radios Android de carro en el norte de Bogotá, Colombia. Lo presta Kevin Gonzalez, ingeniero de sistemas.',
+    '',
+    f'- Zona de servicio: {COBERTURA}. Con cita previa en tu conjunto o en el norte. Los radios se revisan en el parqueadero.',
+    f'- Dirección comercial: {NAP}.',
+    f'- Contacto: WhatsApp {TELEFONO}.',
+    '- Te digo el valor antes de tocar el equipo. Garantía de 8 días sobre el trabajo.',
+    '- IA Box: la compra el cliente. Reinicia verifica la compatibilidad y la configura. Usa el video solo con el carro parqueado.',
+    '',
+    f'- [Portada]({BASE}/) · [Preguntas frecuentes]({BASE}/#preguntas)',
+]
+for titulo_seccion, rutas in (
+    ('Servicios', [ruta for _, _, ruta in SERV_PC + SERV_RAD]),
+    ('Casos y catálogo', [*(caso['url'] for caso in CASOS.values()), '/estilos-de-pantalla/']),
+    ('Guías', A.GUIA_URL),
+):
+    llms += ['', f'## {titulo_seccion}', '']
+    for url in rutas:
+        titulo, descripcion, _ = FICHAS[url]
+        llms.append(f'- [{titulo.removesuffix(" | Reinicia")}]({BASE}{url}): {descripcion}')
+Path(REPO, 'llms.txt').write_text('\n'.join(llms) + '\n', encoding='utf-8', newline='\n')
+print(len(PAGINAS), 'páginas internas')

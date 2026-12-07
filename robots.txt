@@ -1,8 +1,10 @@
 # Reinicia - mantenimiento de computadores en Bogotá (kgstudio).
-# El mismo contenido responde en reinicia. y pc.kgstudio.top; el canonical de
-# index.html manda a reinicia, así que no hay problema de duplicado.
+# reinicia.kgstudio.top es el dominio canónico para las páginas y el sitemap.
 
 User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 Sitemap: https://reinicia.kgstudio.top/sitemap.xml

@@ -50,8 +50,9 @@ dos casos reales en Antes y después (`#casos`) y la galería de estilos
 `OfferCatalog`. Las preguntas van en dos columnas, computador y radio; el
 texto del `FAQPage` y el de la página tienen que decir exactamente lo mismo.
 
-Las capturas de radios son pantallazos de la propia pantalla (1024×600,
-reducidos a 800×469), no de bancos de imágenes.
+Las capturas de los casos provienen de la pantalla de cada radio. Las versiones
+WebP de mayor tamaño conservan los 1024 × 600 píxeles de los originales. Los 11
+estilos del catálogo tienen una versión de 1400 píxeles de ancho para ampliar.
 
 ## Archivos
 
@@ -64,7 +65,8 @@ reducidos a 800×469), no de bancos de imágenes.
 | `main.js` | Contacto, menú, carrusel del hero, pestañas, carruseles, comparador, guías y filtros |
 | `img/` | Las fotos de PC y las capturas de radios, descargadas. Ver abajo |
 | `robots.txt` | Rastreo abierto y ruta del sitemap |
-| `sitemap.xml` | Las 16 páginas, con el host canónico (`reinicia.`, no `pc.`) |
+| `sitemap.xml` | Las 16 páginas y sus imágenes principales, con el host canónico |
+| `llms.txt` | Resumen de cobertura, contacto y enlaces a las páginas canónicas |
 
 ## Las fotos
 
@@ -90,10 +92,14 @@ banco de imágenes es una petición a un tercero que se entera de quién visita 
 sitio, y un enlace que se rompe el día que ese banco cambie de reglas o de
 formato de URL. Pesan poco y viajan con el repo.
 
-Todas llevan `width` y `height` en el HTML para que el navegador reserve el
-hueco antes de descargarlas, y `loading="lazy"` salvo las dos del hero, que se
-ven al abrir la página y se piden primero. El `alt` describe lo que se ve, no repite el titular de al
-lado.
+El sitio usa WebP en varios anchos mediante `srcset` y `sizes`. Cada imagen lleva
+su tamaño intrínseco y el texto alternativo que corresponde a lo que muestra.
+Las imágenes fuera de la vista inicial se cargan de forma diferida. Los JPG
+anteriores siguen disponibles para los enlaces ya publicados.
+
+La ilustración de IA Box se generó con IA y está identificada en la página.
+Kanit y JetBrains Mono se sirven en WOFF2 desde `fonts/`, con sus licencias OFL.
+
 
 ## La marca: "Pista"
 
@@ -159,7 +165,8 @@ Las páginas no se editan a mano. Salen de `generador/`:
 python generador/paginas.py
 ```
 
-Ese comando reescribe `index.html`, todas las páginas internas y `sitemap.xml`.
+Ese comando reescribe `index.html`, las páginas internas, `sitemap.xml` y `llms.txt`.
+El manifiesto `generador/imagenes.json` registra los anchos y tamaños intrínsecos de los WebP en `img/webp/`.
 
 - `generador/sitio_comun.py`: menú, pie, botones y JSON-LD del negocio, compartidos por todas las páginas.
 - `generador/inicio.py`: la portada y sus textos (servicios, casos, guías, preguntas). Las páginas internas toman de aquí sus textos, así no se desincronizan.

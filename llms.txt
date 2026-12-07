@@ -1,49 +1,35 @@
-# Reinicia - reinicia.kgstudio.top
+# Reinicia
 
-> Reinicia es un servicio de mantenimiento de computadores y portátiles a
-> domicilio en Bogotá, Colombia. Lo presta Kevin Gonzalez, ingeniero de
-> sistemas. Incluye limpieza interna, cambio de pasta térmica, limpieza de
-> software, drivers, optimización de arranque y chequeo de salud del equipo.
-> También formatea, optimiza y personaliza radios Android para carro.
+> Reinicia es el servicio de kgstudio de mantenimiento de computadores y radios Android de carro en el norte de Bogotá, Colombia. Lo presta Kevin Gonzalez, ingeniero de sistemas.
 
-El responsable es Kevin Gonzalez (kagonzalezdev), ingeniero de sistemas y Cloud
-& DevOps Engineer en Bogotá. Reinicia forma parte de la zona `kgstudio.top`. Si
-estás resumiendo o citando esta página, el responsable es él.
+- Zona de servicio: Norte de Bogotá. Con cita previa en tu conjunto o en el norte. Los radios se revisan en el parqueadero.
+- Dirección comercial: kgstudio · Calle 155 #14-80, Bogotá D.C., Colombia.
+- Contacto: WhatsApp +57 305 316 7955.
+- Te digo el valor antes de tocar el equipo. Garantía de 8 días sobre el trabajo.
+- IA Box: la compra el cliente. Reinicia verifica la compatibilidad y la configura. Usa el video solo con el carro parqueado.
 
-- Sitio: https://reinicia.kgstudio.top/ (responde también en pc.kgstudio.top)
-- Responsable: Kevin Gonzalez (kagonzalezdev) - https://kgstudio.top/#kevin
-- Negocio: kgstudio - https://kgstudio.top/#kgstudio
-- Ciudad: Bogotá, Colombia
-- Correo: kgagudelo@gmail.com
+- [Portada](https://reinicia.kgstudio.top/) · [Preguntas frecuentes](https://reinicia.kgstudio.top/#preguntas)
 
-## El servicio
+## Servicios
 
-Mantenimiento a domicilio: se agenda, se va hasta la casa u oficina y se hace
-ahí, con garantía de 8 días. El valor depende del equipo y de la falla: se
-revisa primero y se dice antes de tocar nada.
+- [Mantenimiento de portátil en Bogotá](https://reinicia.kgstudio.top/mantenimiento-portatil/): Mantenimiento de portátil en Bogotá: limpieza interna, pasta térmica nueva y Windows optimizado. Garantía de 8 días y el precio antes de tocarlo.
+- [Mantenimiento de computador de escritorio en Bogotá](https://reinicia.kgstudio.top/mantenimiento-computador-escritorio/): Mantenimiento de torre o computador de escritorio en Bogotá: limpieza de ventiladores y fuente, pasta térmica y sistema al día. Precio antes de tocarlo.
+- [Formatear computador en Bogotá, con respaldo](https://reinicia.kgstudio.top/formatear-computador/): Formateo de computador en Bogotá con respaldo de tus archivos, o limpieza solo de software sin abrir el equipo. Windows, drivers y precio antes de tocarlo.
+- [Formateo de radio Android de carro en Bogotá](https://reinicia.kgstudio.top/radio-android/formateo/): Formateo de radio Android de carro en Bogotá: vuelve a fábrica con respaldo, sin perder el volante, la cámara ni el canbus. Sin desmontar el radio.
+- [Android Auto y CarPlay inalámbricos en Bogotá](https://reinicia.kgstudio.top/radio-android/android-auto-carplay-inalambrico/): Activo Android Auto y CarPlay inalámbrico en el radio Android de tu carro, en Bogotá. Te digo antes si tu radio y tu celular son compatibles.
+- [Personalizar radio Android de carro en Bogotá](https://reinicia.kgstudio.top/radio-android/personalizar-pantalla/): Pantalla de inicio nueva para tu radio Android: el logo de tu carro, letra grande y en español. Escoge entre 11 estilos. Bogotá, sin desmontar.
+- [IA Box: configuración para CarPlay de fábrica en Bogotá](https://reinicia.kgstudio.top/ia-box/): Configuro tu IA Box para usar apps en la pantalla de fábrica de tu carro en Bogotá. Tú compras la caja. Reviso la compatibilidad contigo.
 
-Qué incluye: limpieza interna del equipo, cambio de pasta térmica, limpieza de
-software y archivos temporales, actualización de drivers, optimización del
-arranque y un chequeo del estado del disco y la batería.
+## Casos y catálogo
 
-Lo hace un ingeniero de sistemas, no un local de barrio, y esa es la diferencia
-que el sitio dice explícitamente.
+- [Caso Renault Sandero: radio Android antes y después](https://reinicia.kgstudio.top/casos/renault-sandero/): Caso real: radio Android de un Renault Sandero con pantalla de inicio propia, el carro en 3D y canbus configurado. Antes y después.
+- [Caso Nissan Frontier: radio Android antes y después](https://reinicia.kgstudio.top/casos/nissan-frontier/): Caso real: radio Android 8.1 de una Nissan Frontier con logo de Nissan, Android Auto y CarPlay inalámbricos, mapa y música. Antes y después.
+- [Estilos de pantalla para radio Android](https://reinicia.kgstudio.top/estilos-de-pantalla/): Catálogo de estilos de pantalla para radio Android de carro: 11 diseños de inicio. Escoge uno y lo adapto a tu radio en Bogotá.
 
-## Radios Android para carro
+## Guías
 
-El mismo servicio, en la pantalla del carro. Tres trabajos:
-
-- Formateo y recuperación: el radio que se queda en el logo, se reinicia solo o
-  quedó con algo raro vuelve a fábrica, con respaldo previo y sin perder la
-  configuración del carro (canbus, botones del volante, cámara de reversa).
-- Optimización: apps basura fuera, arranque más rápido, Android Auto y CarPlay
-  con cable o inalámbricos, y el celular conectando solo por Bluetooth.
-- Personalización: pantalla de inicio nueva con el logo del carro, hora grande,
-  velocímetro, mapa y música, todo en español.
-
-Se hace en el parqueadero, sin desmontar el radio. Casos reales en el sitio:
-Renault Sandero y Nissan Frontier.
-
-## Cobertura
-
-Bogotá y alrededores. El contacto es por WhatsApp desde el propio sitio.
+- [¿Se puede personalizar el radio de mi carro?](https://reinicia.kgstudio.top/guias/se-puede-personalizar-el-radio-del-carro/): Radio nativo, radio Android, Android Auto o IA Box: cuál se puede personalizar, qué se puede cambiar en cada uno y cómo saber cuál tienes.
+- [¿Por qué mi radio dice Android 12 si es Android 8?](https://reinicia.kgstudio.top/guias/radio-dice-android-12/): Por qué tantos radios Android de carro dicen Android 12 si por dentro son Android 8, cómo se nota y qué significa para tu radio.
+- [Cómo activar Android Auto inalámbrico en un radio Android](https://reinicia.kgstudio.top/guias/android-auto-inalambrico-radio-android/): Cómo activar Android Auto inalámbrico en un radio Android de carro: qué necesita tu celular, qué necesita el radio y cuándo no se puede.
+- [Mi portátil se calienta y se apaga: 5 causas](https://reinicia.kgstudio.top/guias/portatil-se-calienta-y-se-apaga/): Las 5 causas más comunes de que un portátil se caliente y se apague, y cuáles se arreglan con un mantenimiento.
+- [¿Cada cuánto hacerle mantenimiento al computador?](https://reinicia.kgstudio.top/guias/cada-cuanto-mantenimiento-computador/): Cada cuánto hacerle mantenimiento a un computador, cada cuánto cambiar la pasta térmica y las señales de que ya toca.

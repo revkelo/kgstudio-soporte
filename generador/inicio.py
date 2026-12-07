@@ -14,8 +14,8 @@ hero = f'''<section class="hero" aria-roledescription="carrusel" aria-label="Lo 
           <div class="ctas">{wa('btn btn-lg', 'Escríbeme por WhatsApp', alt='Escríbeme por correo')}<a class="ghost" href="#computadores">Ver servicios</a></div>
         </div>
         <div class="vis">
-          <div class="vis-big">{foto('estilo-grafito.jpg', 'Pantalla de radio Android con CarPlay en el tablero de un carro', lazy=False)}<span class="vis-nota mono">Grafito · diseño de ejemplo</span></div>
-          <div class="vis-card">{foto('torre-ventilador.jpg', 'Técnico cambiando el disipador y ventilador de un computador en Bogotá', lazy=False)}
+          <div class="vis-big">{foto('estilo-grafito.jpg', 'Estilo Grafito en el tablero de un carro, diseño de ejemplo', lazy=False, sizes=FOTO_COLUMNA)}<span class="vis-nota mono">Grafito · diseño de ejemplo</span></div>
+          <div class="vis-card">{foto('torre-ventilador.jpg', 'Manos revisando el disipador de un computador de escritorio', lazy=False, sizes='(max-width: 760px) 174px, 306px', alta=False)}
             <div class="vis-card-pie"><div><span class="mono">Mantenimiento de PC</span><b class="k">Limpieza</b></div>{gauge('#121214')}</div></div>
           <span class="vis-pill"><i></i>Android Auto · CarPlay sin cable</span>
         </div>
@@ -30,7 +30,7 @@ hero = f'''<section class="hero" aria-roledescription="carrusel" aria-label="Lo 
           <div class="ctas">{wa('btn btn-lg', 'Pregúntame por tu radio', 'Hola Kevin, quiero preguntar por el radio Android de mi carro.', alt='Escríbeme por correo')}<a class="ghost" href="#radios">Ver radios</a></div>
         </div>
         <div class="vis">
-          <div class="vis-big">{foto('radio-frontier-despues.jpg', 'Radio de una Nissan Frontier con mapa, música y Android Auto inalámbrico')}<span class="vis-nota mono">Nissan Frontier · caso real</span></div>
+          <div class="vis-big">{foto('radio-frontier-despues.jpg', 'Pantalla personalizada de la Nissan Frontier con mapa y accesos a Android Auto y CarPlay', 'captura')}<span class="vis-nota mono">Nissan Frontier · caso real</span></div>
           <div class="vis-card">{foto('radio-sandero-despues.jpg', 'Radio de un Renault Sandero con pantalla de inicio personalizada')}
             <div class="vis-card-pie"><div><span class="mono">Renault Sandero</span><b class="k">Pantalla <span class="o">nueva</span></b></div>{gauge('#121214')}</div></div>
           <span class="vis-pill"><i></i>Volante y cámara intactos</span>
@@ -141,7 +141,8 @@ CASOS = [('sandero', 'Renault Sandero', 'Pantalla de inicio con su carro en 3D',
           'De la interfaz de fábrica a <b>mapa, música y Android Auto inalámbrico</b> a un toque.')]
 s0 = CASOS[0]
 selh = ''.join(f'''<button type="button" class="caso-sel{" on" if i == 0 else ""}" aria-pressed="{"true" if i == 0 else "false"}"
-  data-caso="{k}" data-antes="/img/{a}" data-despues="/img/{d}" data-nombre="{n}" data-texto="{E(t)}">
+  data-caso="{k}" data-antes="{ruta_foto(a)}" data-despues="{ruta_foto(d)}" data-nombre="{n}" data-texto="{E(t)}"
+  data-antes-srcset="{fuentes_foto(a)}" data-despues-srcset="{fuentes_foto(d)}">
   {foto(d, '')}<b class="k">{n}</b><span>{dd}</span></button>''' for i, (k, n, dd, a, d, t) in enumerate(CASOS))
 comp = f'''<section class="sec comp" id="casos">
   <div class="wrap">
@@ -150,8 +151,8 @@ comp = f'''<section class="sec comp" id="casos">
       <div>
         <div class="tablet">
           <div class="ba" style="--corte:52%">
-            <img class="ba-despues" src="/img/{s0[4]}" alt="Radio del {s0[1]} después del trabajo" width="800" height="469" loading="lazy" decoding="async">
-            <img class="ba-antes" src="/img/{s0[3]}" alt="Radio del {s0[1]} antes: pantalla de fábrica" width="800" height="469" loading="lazy" decoding="async">
+            {foto(s0[4], f'Radio del {s0[1]} después del trabajo', 'ba-despues')}
+            {foto(s0[3], f'Radio del {s0[1]} antes del trabajo', 'ba-antes')}
             <span class="ba-linea" aria-hidden="true"><i>⇆</i></span>
             <span class="tag">Antes</span><span class="tag d">Después</span>
             <input class="ba-rango" type="range" min="0" max="100" value="52" aria-label="Mover para comparar antes y después">
@@ -226,7 +227,7 @@ GUIAS = [
       'El radio nativo, el original de fábrica con el sistema de la marca, es cerrado: personalizarlo es casi imposible. En un radio Android puedes cambiar el inicio según lo que permita el equipo. Android Auto y CarPlay conservan su diseño. Una IA Box puede dar acceso a apps en un radio nativo si la caja es compatible. Usa los videos solo con el carro parqueado.']),
     ('radio', 'Radio', '¿Por qué mi radio dice Android 12 si es Android 8?', 'radio-frontier-antes.jpg',
      ['Muchos radios Android de carro muestran en Ajustes una versión más nueva que la que tienen de verdad. El fabricante cambia el texto que se ve, no el sistema que corre por debajo.',
-      'Se nota en dos cosas: el procesador y la memoria son de gama baja (muchos traen 1 o 2 GB de RAM), y hay apps que no instalan porque piden una versión que el radio dice tener pero no tiene.',
+      'Puedes consultar el nivel de API con una app de información del sistema y compararlo con la tabla oficial de Android. Que una app no se instale da una pista, pero también puede deberse al procesador o a la compatibilidad de la app.',
       'No quiere decir que esté dañado. Lo que importa es qué admite tu equipo. Android Auto, CarPlay, mapas y música dependen del radio y de las apps disponibles. Te reviso cuál es la versión real y qué esperar de tu radio.']),
     ('radio', 'Radio', 'Cómo activar Android Auto inalámbrico en un radio Android', 'radio-frontier-despues.jpg',
      ['Muchos radios ya traen la app que conecta el celular (ZLINK, CarbitLink u otra), pero el modo inalámbrico viene apagado o mal configurado.',
@@ -268,8 +269,8 @@ zona = f'''<section class="sec oscuro" id="zona">
     <div>
       <span class="mono o">Zona de servicio</span>
       <h2 class="k">Norte de Bogotá.<br>Voy a tu conjunto.</h2>
-      <p class="sec-lead">Computadores en tu apartamento o en el mío; radios en el parqueadero, sin desmontar nada.</p>
-      <div class="nap"><b class="k">kgstudio · Reinicia</b><span class="foot-nap">kgstudio · Calle 155 #14-80, Bogotá D.C., Colombia</span>{wa('wa-txt', 'WhatsApp +57 305 316 7955', alt='Escribir por correo', icono=False)}
+      <p class="sec-lead">Con cita previa en el norte de Bogotá. Reviso tu computador en tu conjunto o recibo el equipo en el norte. El servicio de radios se hace en el parqueadero.</p>
+      <div class="nap"><b class="k">kgstudio · Reinicia</b><span class="foot-nap">{NAP}</span>{wa('wa-txt', 'WhatsApp ' + TELEFONO, alt='Escribir por correo', icono=False)}
         <a class="link-o" href="https://www.google.com/search?kgmid=/g/11zds2s_mr" target="_blank" rel="noopener">Ver en Google Maps ↗</a></div>
     </div>
     <div class="mapa">{mapa}</div>
@@ -278,7 +279,7 @@ zona = f'''<section class="sec oscuro" id="zona">
 
 # ── Preguntas ──────────────────────────────────────────────────────────
 FAQ = [
-    ('pc', '¿Cuánto cuesta el mantenimiento de un computador en Bogotá?', 'Depende del equipo y de la falla, así que no pongo una lista que después no se cumpla. Lo reviso y te digo el valor exacto antes de tocar nada; preguntar no cuesta.'),
+    ('pc', '¿Cuánto cuesta el mantenimiento de un computador en Bogotá?', 'El valor depende del equipo y de la falla. Escríbeme con el modelo y el síntoma. Te digo el valor antes de tocar el equipo y la consulta inicial es sin costo.'),
     ('radio', '¿Se puede activar Android Auto inalámbrico en un radio chino?', 'Depende del radio y del celular. Para Android Auto sin cable necesitas Android 11 o más nuevo en el celular y Wi-Fi de 5 GHz en el radio. Reviso si funciona sin cable o si se puede configurar con cable.'),
     ('pc', '¿Pierdo mis archivos si formatean el computador?', 'No. Antes de formatear o cambiar un disco hago una copia de tus documentos, fotos y descargas, y te la entrego junto con el equipo.'),
     ('radio', '¿Si formatean el radio pierdo el volante o la cámara?', 'No. Antes de tocar nada saco respaldo de la configuración del carro (canbus, botones del volante y cámara de reversa) y te lo dejo funcionando igual que antes.'),
@@ -288,6 +289,8 @@ FAQ = [
     ('radio', 'Mi radio es el original del carro, no Android. ¿Se puede personalizar?', 'Casi nunca. Los radios nativos de fábrica tienen un sistema cerrado de la marca: no dejan instalar apps ni cambiar la pantalla de inicio, solo lo que su propio menú permita. Una IA Box compatible puede mostrar apps en esa pantalla si tu carro trae CarPlay o Android Auto con cable de fábrica. Los videos son solo con el carro parqueado.'),
     ('radio', '¿Hay que desmontar el radio?', 'No. Todo se hace desde la misma pantalla, en el parqueadero, sin quitar el radio del tablero ni tocar cables.'),
     ('pc', '¿Atienden Mac?', 'Sí para software, respaldos y configuración. Para cambio de piezas trabajo sobre todo equipos Windows: si es un Mac, escríbeme y te digo de una si puedo o no.'),
+    ('pc', '¿En qué zona de Bogotá atiende Reinicia?', 'Con cita en el norte de Bogotá. Para computadores, puedo ir a tu conjunto o recibir el equipo en el norte. Reviso los radios en el parqueadero. Escríbeme por WhatsApp para acordar el punto.'),
+    ('radio', '¿Reinicia vende IA Box?', 'La caja la compras tú. Reinicia revisa si funciona con el sistema de fábrica de tu carro y configura una IA Box compatible. Los videos son solo con el carro parqueado.'),
     ('pc', '¿Dan garantía?', 'Sí, 8 días sobre el trabajo. Si algo falla por lo que hice, lo reviso sin costo. Los repuestos van con la garantía del fabricante.'),
 ]
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://reinicia.kgstudio.top/#faq",
@@ -307,22 +310,22 @@ faq = f'''<section class="sec" id="preguntas">
 cta = f'''<div class="cta" id="contacto">
   <div class="wrap cta-in">
     <div><p class="k">Tu PC y tu radio,<br>a toda máquina.</p><p>Escríbeme. Te digo el valor antes de tocarlo.</p></div>
-    {wa('btn btn-osc btn-lg', 'WhatsApp +57 305 316 7955', alt='Escribir por correo')}
+    {wa('btn btn-osc btn-lg', 'WhatsApp ' + TELEFONO, alt='Escribir por correo')}
   </div>
 </div>'''
 
-TITLE = 'Mantenimiento de PC y radios Android en Bogotá | Reinicia'
-DESC = 'Mantenimiento de computadores y radios Android de carro en Bogotá: formateo, Android Auto y CarPlay. Ingeniero de sistemas, precio antes de tocarlo.'
-assert len(DESC) <= 160
+TITLE = 'Mantenimiento de computadores y radios Android en Bogotá | Reinicia'
+DESC = 'Mantenimiento de computadores y radios Android de carro en el norte de Bogotá. Limpieza, formateo y configuración. Cotiza por WhatsApp con Reinicia.'
+assert len(TITLE) <= 70 and len(DESC) <= 160
 
 page = f'''<!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
-<link rel="canonical" href="https://reinicia.kgstudio.top/">
+<link rel="canonical" href="{BASE}/">
 <meta name="author" content="Kevin Gonzalez">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="geo.region" content="CO-DC">
@@ -332,23 +335,14 @@ page = f'''<!DOCTYPE html>
 <meta property="og:site_name" content="Reinicia · kgstudio">
 <meta property="og:title" content="Reinicia · Tu PC y tu radio, a toda máquina">
 <meta property="og:description" content="Mantenimiento de computadores y radios Android de carro en Bogotá. Lo hace un ingeniero de sistemas y te dice el precio antes de tocarlo.">
-<meta property="og:image" content="https://reinicia.kgstudio.top/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Reinicia: mantenimiento de computadores y radios Android en Bogotá">
+{portada_social(None, 'Reinicia: mantenimiento de computadores y radios Android en Bogotá')}
 <meta property="og:locale" content="es_CO">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://reinicia.kgstudio.top/og.png">
 <meta name="theme-color" content="#121214">
 <link rel="icon" href="{FAVICON}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/img/estilo-grafito.jpg">
+{FUENTES}
 <link rel="stylesheet" href="/styles.css">
 
-{bloque}
-{ld(migas_ld([INICIO]))}
+{ld(negocio_actual())}
 
 <!-- Estas preguntas son las mismas de la sección Preguntas, palabra por
      palabra. Si cambias una respuesta en la página, cámbiala aquí igual:
@@ -360,6 +354,7 @@ page = f'''<!DOCTYPE html>
 <body>
 
 <a class="skip" href="#computadores">Ir a los servicios</a>
+{ICONOS}
 {topbar}
 {nav}
 

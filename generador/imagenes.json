@@ -1,0 +1,196 @@
+{
+  "estilo-ceramica.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-cian.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-claro.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-deportivo.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-grafito.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-lima.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-lujo.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-neon.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-offroad.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-retro.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "estilo-tactico.jpg": {
+    "ancho": 1400,
+    "alto": 781,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "portatil-abierto.jpg": {
+    "ancho": 1400,
+    "alto": 1867,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "radio-fabrica.jpg": {
+    "ancho": 800,
+    "alto": 469,
+    "variantes": [
+      480,
+      800
+    ]
+  },
+  "radio-frontier-antes.jpg": {
+    "ancho": 1024,
+    "alto": 600,
+    "variantes": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "radio-frontier-despues.jpg": {
+    "ancho": 1024,
+    "alto": 600,
+    "variantes": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "radio-sandero-antes.jpg": {
+    "ancho": 1024,
+    "alto": 600,
+    "variantes": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "radio-sandero-despues.jpg": {
+    "ancho": 1024,
+    "alto": 600,
+    "variantes": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "svc-portatil.jpg": {
+    "ancho": 760,
+    "alto": 420,
+    "variantes": [
+      480,
+      760
+    ]
+  },
+  "svc-software.jpg": {
+    "ancho": 760,
+    "alto": 420,
+    "variantes": [
+      480,
+      760
+    ]
+  },
+  "svc-torre.jpg": {
+    "ancho": 760,
+    "alto": 420,
+    "variantes": [
+      480,
+      760
+    ]
+  },
+  "torre-ventilador.jpg": {
+    "ancho": 1400,
+    "alto": 933,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  },
+  "ia-box.jpg": {
+    "ancho": 1400,
+    "alto": 933,
+    "variantes": [
+      480,
+      800,
+      1400
+    ]
+  }
+}

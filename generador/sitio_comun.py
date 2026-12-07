@@ -6,15 +6,31 @@ FAQPage desde la misma lista que pinta las preguntas.
 import html
 import json
 import os
+from pathlib import Path
 from urllib.parse import quote
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(AQUI) + '/'
 viejo = open(os.path.join(AQUI, 'negocio_ld_origen.html'), encoding='utf-8').read()
-bloque = viejo.strip()
 
 E = html.escape
 BASE = 'https://reinicia.kgstudio.top'
 INICIO = ('Inicio', '/')
+NEGOCIO = {'@id': 'https://kgstudio.top/#kgstudio'}
+KEVIN = {'@type': 'Person', '@id': 'https://kgstudio.top/#kevin',
+         'name': 'Kevin Gonzalez', 'url': 'https://kgstudio.top/#kevin'}
+SITIO = {'@id': BASE + '/#sitio'}
+NAP = 'kgstudio · Calle 155 #14-80, Bogotá D.C., Colombia'
+TELEFONO = '+57 305 316 7955'
+COBERTURA = 'Norte de Bogotá'
+FOTOS = json.loads(Path(AQUI, 'imagenes.json').read_text(encoding='utf-8'))
+
+FUENTES = '''<link rel="preload" href="/fonts/kanit-italic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">'''
+
+FOTO_COLUMNA = '(max-width: 1100px) 88vw, (max-width: 1420px) 43vw, 600px'
+FOTO_ARTICULO = '(max-width: 865px) 88vw, 760px'
+FOTO_CASO = '(max-width: 1100px) calc(88vw - 28px), 932px'
+FOTO_GALERIA = '(max-width: 760px) 88vw, (max-width: 1100px) 43vw, (max-width: 1420px) 29vw, 400px'
 
 
 def ld(obj):
@@ -32,7 +48,8 @@ def migas_html(migas):
 
 
 WAP = 'M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.27.49-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z'
-WAI = f'<svg class="wai" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{WAP}"/></svg>'
+WAI = '<svg class="wai" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#icono-wa"/></svg>'
+ICONOS = f'<svg width="0" height="0" class="iconos" aria-hidden="true"><symbol id="icono-wa" viewBox="0 0 24 24"><path d="{WAP}"/></symbol></svg>'
 
 def gauge(fondo='#F2EEE8', aguja='#FF5B1F', cls='gauge'):
     return (f'<svg class="{cls}" viewBox="0 5 120 120" aria-hidden="true">'
@@ -45,11 +62,6 @@ def wa(cls, texto, msg=MSG, alt='Escribir por correo', icono=True):
     return (f'<a class="{cls}" data-wa data-alt="{E(alt)}" data-msg="{E(msg)}">'
             f'{WAI if icono else ""}<span data-rotulo>{texto}</span></a>')
 
-def img(src, alt, w, h, cls='', lazy=True, extra=''):
-    c = f' class="{cls}"' if cls else ''
-    carga = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'<img{c} src="/img/{src}" alt="{E(alt)}" width="{w}" height="{h}"{carga}{extra}>'
-
 def head(kicker, titulo, derecha='', h='h2', idh=''):
     i = f' id="{idh}"' if idh else ''
     return (f'<div class="sec-head"><div><span class="mono o">{kicker}</span><{h} class="k"{i}>{titulo}</{h}></div>'
@@ -60,13 +72,67 @@ def flechas(rail, oscuro=False):
     return (f'<div class="flechas{c}"><button type="button" class="flecha" data-prev="{rail}" aria-label="Anterior">←</button>'
             f'<button type="button" class="flecha on" data-next="{rail}" aria-label="Siguiente">→</button></div>')
 
-FOTOS = {  # tamaños reales de img/
-    'torre-ventilador.jpg': (1400, 933), 'svc-portatil.jpg': (760, 420), 'svc-torre.jpg': (760, 420),
-    'svc-software.jpg': (760, 420), 'portatil-abierto.jpg': (1400, 1867),
-}
-def foto(src, alt, cls='', lazy=True):
-    w, h = FOTOS.get(src, (800, 469) if src.startswith('radio-') else (720, 402))
-    return img(src, alt, w, h, cls, lazy)
+def ruta_foto(src, ancho=None):
+    ancho = ancho or FOTOS[src]['ancho']
+    return f'/img/webp/{Path(src).stem}-{ancho}.webp'
+
+
+def fuentes_foto(src):
+    return ', '.join(f'{ruta_foto(src, ancho)} {ancho}w' for ancho in FOTOS[src]['variantes'])
+
+
+def foto(src, alt, cls='', lazy=True, *, sizes='auto, 88vw', alta=True):
+    meta = FOTOS[src]
+    clase = f' class="{cls}"' if cls else ''
+    carga = ' loading="lazy"' if lazy else (' fetchpriority="high"' if alta else '')
+    return (f'<img{clase} src="{ruta_foto(src)}" srcset="{fuentes_foto(src)}" sizes="{sizes}"'
+            f' alt="{E(alt)}" width="{meta["ancho"]}" height="{meta["alto"]}" decoding="async"{carga}>')
+
+
+def portada_social(src, alt):
+    ruta, ancho, alto = '/og.png', 1200, 630
+    if src:
+        ruta = ruta_foto(src)
+        ancho, alto = (FOTOS[src][clave] for clave in ('ancho', 'alto'))
+    return f"""<meta property="og:image" content="{BASE}{ruta}">
+<meta property="og:image:width" content="{ancho}">
+<meta property="og:image:height" content="{alto}">
+<meta property="og:image:alt" content="{E(alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}{ruta}">
+<meta name="twitter:image:alt" content="{E(alt)}">"""
+
+
+def negocio_actual():
+    origen = json.loads(viejo.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])
+    nodos = origen['@graph']
+    por_id = {nodo['@id']: nodo for nodo in nodos}
+    negocio = por_id[NEGOCIO['@id']]
+    portada = por_id[BASE + '/#pagina']
+    servicios = [por_id[BASE + '/#' + ancla] for ancla in ('servicio', 'radios')]
+    negocio['@type'] = 'LocalBusiness'
+    negocio['areaServed'] = COBERTURA
+    negocio.pop('additionalType', None)
+    negocio['sameAs'] = negocio['sameAs'][:1]
+    ofertas = [oferta for servicio in servicios for oferta in servicio['hasOfferCatalog']['itemListElement']]
+    for servicio in servicios:
+        servicio['areaServed'] = COBERTURA
+    rutas = (
+        '/mantenimiento-portatil/', '/mantenimiento-computador-escritorio/', '/formatear-computador/',
+        '/radio-android/formateo/', '/radio-android/android-auto-carplay-inalambrico/',
+        '/radio-android/personalizar-pantalla/', '/ia-box/',
+    )
+    for oferta, ruta in zip(ofertas, rutas, strict=True):
+        oferta.pop('availability', None)
+        oferta['@id'] = BASE + ruta + '#oferta'
+        oferta['url'] = BASE + ruta
+        oferta['itemOffered'] = {'@id': BASE + ruta + '#servicio'}
+    negocio['makesOffer'] = [{'@id': oferta['@id']} for oferta in ofertas]
+    portada['isPartOf'] = SITIO
+    portada['primaryImageOfPage'] = {'@type': 'ImageObject', 'contentUrl': BASE + ruta_foto('estilo-grafito.jpg')}
+    nodos.append({'@type': 'WebSite', **SITIO, 'url': BASE + '/', 'name': 'Reinicia',
+                  'inLanguage': 'es-CO', 'publisher': NEGOCIO})
+    return origen
 
 
 def fcol(t, links):
@@ -78,13 +144,13 @@ pie = f'''<!-- La dirección va escrita tal cual está en la ficha de Google Map
   <div class="wrap">
     <div class="pie-grid">
       <div class="pie-marca"><a class="marca" href="/">{gauge()}<span class="k">Reinicia</span></a>
-        <span>Computadores y pantallas, a toda máquina. Un servicio de kgstudio.</span>{wa('wa-txt', 'WhatsApp +57 305 316 7955', alt='Escribir por correo', icono=False)}</div>
+        <span>Computadores y pantallas, a toda máquina. Un servicio de kgstudio.</span>{wa('wa-txt', 'WhatsApp ' + TELEFONO, alt='Escribir por correo', icono=False)}</div>
       {fcol('Computadores', [('Mantenimiento de portátil', '/mantenimiento-portatil/'), ('Computador de escritorio', '/mantenimiento-computador-escritorio/'), ('Formatear computador', '/formatear-computador/'), ('Jornada del mes', '/#jornada')])}
       {fcol('Radios de carro', [('Formateo de radio', '/radio-android/formateo/'), ('Android Auto y CarPlay', '/radio-android/android-auto-carplay-inalambrico/'), ('Personalizar pantalla', '/radio-android/personalizar-pantalla/'), ('Estilos de pantalla', '/estilos-de-pantalla/'), ('IA Box', '/ia-box/')])}
       {fcol('Guías', [('¿Se puede personalizar mi radio?', '/guias/se-puede-personalizar-el-radio-del-carro/'), ('Radio dice Android 12', '/guias/radio-dice-android-12/'), ('Android Auto inalámbrico', '/guias/android-auto-inalambrico-radio-android/'), ('Portátil se calienta', '/guias/portatil-se-calienta-y-se-apaga/'), ('Cada cuánto mantenimiento', '/guias/cada-cuanto-mantenimiento-computador/')])}
       {fcol('Reinicia', [('Caso Renault Sandero', '/casos/renault-sandero/'), ('Caso Nissan Frontier', '/casos/nissan-frontier/'), ('Zona de servicio', '/#zona'), ('Preguntas', '/#preguntas')])}
     </div>
-    <div class="pie-bajo"><span class="foot-nap">kgstudio · Calle 155 #14-80, Bogotá D.C., Colombia</span>
+    <div class="pie-bajo"><span class="foot-nap">{NAP}</span>
       <span>Un servicio de <a href="https://kgstudio.top" target="_blank" rel="noopener author">Kevin Gonzalez</a>, ingeniero de sistemas</span></div>
   </div>
 </footer>'''
@@ -95,7 +161,7 @@ flota = f'''<div class="flota">
 </div>
 <div class="barra-movil"><div><b>¿Lento el PC o raro el radio?</b><span>Te respondo por WhatsApp</span></div>{wa('btn', 'Escribir', alt='Correo')}</div>'''
 
-topbar = '<div class="topbar"><div class="wrap topbar-in"><span>Bogotá · norte de la ciudad</span><span>Garantía de 8 días · Precio antes de tocar · WhatsApp <b>+57 305 316 7955</b></span></div></div>'
+topbar = f'<div class="topbar"><div class="wrap topbar-in"><span>Bogotá · norte de la ciudad</span><span>Garantía de 8 días · Precio antes de tocar · WhatsApp <b>{TELEFONO}</b></span></div></div>'
 nav = f'''<header class="nav">
   <div class="wrap nav-in">
     <a class="marca" href="/" aria-label="Reinicia, inicio">{gauge()}<span class="marca-txt"><span class="k">Reinicia</span><span class="mono">Computadores y pantallas</span></span></a>
