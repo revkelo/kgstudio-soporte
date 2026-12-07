@@ -9,19 +9,20 @@ from sitio_comun import *
 
 HOY = '2026-12-07'
 FIRMA = f'<a href="https://kgstudio.top/#kevin" rel="author">Kevin Gonzalez</a> · ingeniero de sistemas · <time datetime="{HOY}">7 dic 2026</time>'
-FICHAS = {'/': (A.TITLE, A.DESC, ['estilo-grafito.jpg', 'torre-ventilador.jpg'])}
+FICHAS = {'/': (A.TITLE, A.DESC, [ruta_foto('estilo-grafito.jpg'), ruta_foto('torre-ventilador.jpg')])}
 
 
-def documento(url, titulo, desc, cuerpo, migas, entidad, *, mensaje, imagenes, imagen_alt, tipo='website'):
+def documento(url, titulo, desc, cuerpo, migas, entidad, *, mensaje, imagenes, imagen_alt, tipo='website', detalle=False):
     assert len(desc) <= 160, (url, len(desc))
     assert len(titulo) <= 70, (url, len(titulo))
     canonica = BASE + url
-    FICHAS[url] = (titulo, desc, imagenes)
+    imagenes_publicas = [ruta_foto(src, detalle=detalle) for src in imagenes]
+    FICHAS[url] = (titulo, desc, imagenes_publicas)
     migas_obj = {'@id': canonica + '#migas', **migas_ld(migas)}
     pagina = {'@type': 'WebPage', '@id': canonica + '#pagina', 'url': canonica,
               'name': titulo, 'description': desc, 'inLanguage': 'es-CO',
               'isPartOf': SITIO, 'publisher': NEGOCIO, 'breadcrumb': {'@id': migas_obj['@id']},
-              'primaryImageOfPage': {'@type': 'ImageObject', 'contentUrl': BASE + ruta_foto(imagenes[0])},
+              'primaryImageOfPage': {'@type': 'ImageObject', 'contentUrl': BASE + imagenes_publicas[0]},
               'mainEntity': {'@id': entidad['@id']}}
     lds = ld({'@context': 'https://schema.org', '@graph': [migas_obj, pagina, entidad]})
     return f'''<!DOCTYPE html>
@@ -41,7 +42,7 @@ def documento(url, titulo, desc, cuerpo, migas, entidad, *, mensaje, imagenes, i
 <meta property="og:site_name" content="Reinicia · kgstudio">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(desc)}">
-{portada_social(imagenes[0], imagen_alt)}
+{portada_social(imagenes[0], imagen_alt, detalle=detalle)}
 <meta property="og:locale" content="es_CO">
 <meta name="theme-color" content="#121214">
 <link rel="icon" href="{FAVICON}">
@@ -377,8 +378,8 @@ for k, n, dd, antes, despues, texto in A.CASOS:
 <div class="sec sec-pegada comp"><div class="wrap">
   <div class="tablet caso-tablet">
     <div class="ba" style="--corte:52%">
-      {foto(despues, f'Radio del {n} después del trabajo', 'ba-despues', lazy=False, sizes=FOTO_CASO)}
-      {foto(antes, f'Radio del {n} antes del trabajo', 'ba-antes', lazy=False, sizes=FOTO_CASO, alta=False)}
+      {foto(despues, f'Radio del {n} después del trabajo', 'ba-despues', lazy=False, sizes=FOTO_CASO, detalle=True)}
+      {foto(antes, f'Radio del {n} antes del trabajo', 'ba-antes', lazy=False, sizes=FOTO_CASO, alta=False, detalle=True)}
       <span class="ba-linea" aria-hidden="true"><i>⇆</i></span>
       <span class="tag">Antes</span><span class="tag d">Después</span>
       <input class="ba-rango" type="range" min="0" max="100" value="52" aria-label="Mover para comparar antes y después">
@@ -386,8 +387,8 @@ for k, n, dd, antes, despues, texto in A.CASOS:
   </div>
   <p class="comp-texto" id="compTexto">{texto}</p>
   <div class="capturas-links">
-    <a class="link" href="{ruta_foto(antes)}">Abrir captura del antes</a>
-    <a class="link" href="{ruta_foto(despues)}">Abrir captura del después</a>
+    <a class="link" href="{ruta_foto(antes, detalle=True)}">Ampliar el antes</a>
+    <a class="link" href="{ruta_foto(despues, detalle=True)}">Ampliar el después</a>
   </div>
   <dl class="hechos">{"".join(f'<div><dt class="mono">{a}</dt><dd class="k">{b}</dd></div>' for a, b in c['hechos'])}</dl>
 </div></div>
@@ -395,10 +396,10 @@ for k, n, dd, antes, despues, texto in A.CASOS:
 {bloque_mas('¿Quieres algo así?', [c['servicio'], ('Catálogo', 'Estilos de pantalla', '/estilos-de-pantalla/')] + [(('Casos', 'Caso ' + o['nombre'], o['url'])) for kk, o in CASOS.items() if kk != k])}'''
     PAGINAS[c['url']] = documento(c['url'], f'Caso {n}: radio Android antes y después | Reinicia', c['desc'], cuerpo, migas, {
         '@type': 'Article', '@id': BASE + c['url'] + '#caso', 'headline': c['h1'], 'description': c['desc'], 'inLanguage': 'es-CO',
-        'image': [BASE + ruta_foto(f) for f in (despues, antes)], 'author': KEVIN, 'publisher': NEGOCIO,
+        'image': [BASE + ruta_foto(f, detalle=True) for f in (despues, antes)], 'author': KEVIN, 'publisher': NEGOCIO,
         'datePublished': HOY, 'dateModified': HOY, 'mainEntityOfPage': {'@id': BASE + c['url'] + '#pagina'},
         'about': {'@id': BASE + c['servicio'][2] + '#servicio'}},
-        mensaje=msg, imagenes=[despues, antes], imagen_alt=f'Radio del {n} después del trabajo', tipo='article')
+        mensaje=msg, imagenes=[despues, antes], imagen_alt=f'Radio del {n} después del trabajo', tipo='article', detalle=True)
 
 # ── Guías como artículos ───────────────────────────────────────────────
 TIPOS = [
@@ -506,7 +507,7 @@ sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for url, (_, _, imagenes) in FICHAS.items():
     sm.append(f'  <url><loc>{BASE}{url}</loc><lastmod>{HOY}</lastmod>')
-    sm.extend(f'    <image:image><image:loc>{BASE}{ruta_foto(src)}</image:loc></image:image>' for src in imagenes)
+    sm.extend(f'    <image:image><image:loc>{BASE}{src}</image:loc></image:image>' for src in imagenes)
     sm.append('  </url>')
 sm.append('</urlset>')
 Path(REPO, 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8', newline='\n')

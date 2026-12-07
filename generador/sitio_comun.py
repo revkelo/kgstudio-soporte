@@ -29,7 +29,7 @@ FUENTES = '''<link rel="preload" href="/fonts/kanit-italic-800.woff2" as="font" 
 
 FOTO_COLUMNA = '(max-width: 1100px) 88vw, (max-width: 1420px) 43vw, 600px'
 FOTO_ARTICULO = '(max-width: 865px) 88vw, 760px'
-FOTO_CASO = '(max-width: 1100px) calc(88vw - 28px), 932px'
+FOTO_CASO = '(max-width: 760px) calc(88vw - 16px), (max-width: 1196px) calc(88vw - 28px), 1024px'
 FOTO_GALERIA = '(max-width: 760px) 88vw, (max-width: 1100px) 43vw, (max-width: 1420px) 29vw, 400px'
 
 
@@ -72,27 +72,28 @@ def flechas(rail, oscuro=False):
     return (f'<div class="flechas{c}"><button type="button" class="flecha" data-prev="{rail}" aria-label="Anterior">←</button>'
             f'<button type="button" class="flecha on" data-next="{rail}" aria-label="Siguiente">→</button></div>')
 
-def ruta_foto(src, ancho=None):
+def ruta_foto(src, ancho=None, *, detalle=False):
     ancho = ancho or FOTOS[src]['ancho']
-    return f'/img/webp/{Path(src).stem}-{ancho}.webp'
+    variante = '-detalle' if detalle else ''
+    return f'/img/webp/{Path(src).stem}{variante}-{ancho}.webp'
 
 
-def fuentes_foto(src):
-    return ', '.join(f'{ruta_foto(src, ancho)} {ancho}w' for ancho in FOTOS[src]['variantes'])
+def fuentes_foto(src, *, detalle=False):
+    return ', '.join(f'{ruta_foto(src, ancho, detalle=detalle)} {ancho}w' for ancho in FOTOS[src]['variantes'])
 
 
-def foto(src, alt, cls='', lazy=True, *, sizes='auto, 88vw', alta=True):
+def foto(src, alt, cls='', lazy=True, *, sizes='auto, 88vw', alta=True, detalle=False):
     meta = FOTOS[src]
     clase = f' class="{cls}"' if cls else ''
     carga = ' loading="lazy"' if lazy else (' fetchpriority="high"' if alta else '')
-    return (f'<img{clase} src="{ruta_foto(src)}" srcset="{fuentes_foto(src)}" sizes="{sizes}"'
+    return (f'<img{clase} src="{ruta_foto(src, detalle=detalle)}" srcset="{fuentes_foto(src, detalle=detalle)}" sizes="{sizes}"'
             f' alt="{E(alt)}" width="{meta["ancho"]}" height="{meta["alto"]}" decoding="async"{carga}>')
 
 
-def portada_social(src, alt):
+def portada_social(src, alt, *, detalle=False):
     ruta, ancho, alto = '/og.png', 1200, 630
     if src:
-        ruta = ruta_foto(src)
+        ruta = ruta_foto(src, detalle=detalle)
         ancho, alto = (FOTOS[src][clave] for clave in ('ancho', 'alto'))
     return f"""<meta property="og:image" content="{BASE}{ruta}">
 <meta property="og:image:width" content="{ancho}">
