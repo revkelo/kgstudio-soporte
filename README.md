@@ -61,7 +61,7 @@ reducidos a 800×469), no de bancos de imágenes.
 | `styles.css` | Estilos y tokens de la marca Pista |
 | `og.png` | La miniatura al compartir el enlace (1200×630) |
 | `datos.js` | Número, torre y contacto. **El único archivo con datos** |
-| `main.js` | Botones de contacto, el botón de los 11 estilos y las apariciones al scroll |
+| `main.js` | Contacto, menú, carrusel del hero, pestañas, carruseles, comparador, guías y filtros |
 | `img/` | Las fotos de PC y las capturas de radios, descargadas. Ver abajo |
 | `robots.txt` | Rastreo abierto y ruta del sitemap |
 | `sitemap.xml` | La portada, con el host canónico (`reinicia.`, no `pc.`) |
@@ -109,11 +109,18 @@ que es lo que la gente busca; el lema va dentro del mismo `<h1>`, debajo.
 
 Todos los colores y tipos están como variables al principio de `styles.css`.
 
-La página va así: hero con dos "puertas" (computador y radio), franja de
-confianza, servicios en dos tarjetas, antes y después (cifras del PC + Sandero
-+ Frontier), estilos de pantalla (seis a la vista y un botón que muestra los
-once), cómo funciona, jornada del mes, preguntas en dos columnas, cierre y pie.
-En celular sale una barra fija abajo para escribir por WhatsApp.
+La página va así: barra de arriba, hero en carrusel de tres slides (computadores,
+radios, estilos; sin autoplay y con el `<h1>` solo en el primero), cifras, cinta
+naranja, computadores en pestañas (portátil, escritorio, solo software), carrusel
+de radios, comparador antes/después que se desliza (Sandero y Frontier),
+carrusel de los 11 estilos, tabla contra un taller típico, cuatro pasos con la
+jornada del mes, guías cortas que se abren en la misma página, zona de servicio,
+preguntas con filtro, cierre naranja y pie. WhatsApp flotante en escritorio y
+barra fija abajo en celular.
+
+**Todo el texto está en el HTML** aunque no se vea: las pestañas, los slides y
+las respuestas ocultas también. Los carruseles solo deciden qué se muestra, así
+que Google lee la página entera y, sin JavaScript, la página sigue sirviendo.
 
 ## Sobre testimonios
 
