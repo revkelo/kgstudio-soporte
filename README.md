@@ -3,7 +3,7 @@
 Mantenimiento de computadores y radios Android de carro para los vecinos del conjunto.
 <https://reinicia.kgstudio.top> (también responde en `pc.kgstudio.top`).
 
-Sitio estático puro (HTML + CSS + JS, sin build) desplegado en Vercel. Cada push a
+Sitio estático (HTML + CSS + JS, sin build) desplegado en Cloudflare Pages. Cada push a
 `main` publica en producción.
 
 ## El número
@@ -138,7 +138,7 @@ python -m http.server 8000
 
 ## Páginas internas
 
-Además de la portada hay 15 páginas, cada una en su carpeta (`/carpeta/index.html`), así Vercel las sirve con URL limpia:
+Además de la portada hay 15 páginas, cada una en su carpeta (`/carpeta/index.html`), así el alojamiento las sirve con URL limpia:
 
 | Tipo | URLs |
 |---|---|
@@ -165,4 +165,6 @@ Ese comando reescribe `index.html`, todas las páginas internas y `sitemap.xml`.
 - `generador/inicio.py`: la portada y sus textos (servicios, casos, guías, preguntas). Las páginas internas toman de aquí sus textos, así no se desincronizan.
 - `generador/paginas.py`: las páginas internas.
 
-`.vercelignore` deja la carpeta `generador/` fuera del despliegue.
+En Cloudflare Pages, `_routes.json` aplica `_worker.js` a `/generador` y sus subrutas,
+que responden 404. `.vercelignore` excluye el generador y la configuración de
+Cloudflare si se despliega en Vercel.
