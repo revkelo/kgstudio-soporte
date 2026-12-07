@@ -614,3 +614,9 @@ button { font: inherit; color: inherit; }
   .pie-marca .k { font-size: 22px; }
 }
 @media (min-width: 761px) { .vis-pill { left: auto; right: 24px; top: 24px; } }
+
+/* Botón flotante: el texto es solo para lectores de pantalla y no debe
+   ocupar sitio en el círculo; el ícono queda al centro exacto. */
+.flota-btn { position: relative; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+.flota-btn > [data-rotulo] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.flota-btn .wai { display: block; }
