@@ -4,6 +4,8 @@ Comparte cabecera, menú, pie y botones con la página de inicio (sitio_comun)
 y reutiliza los textos de inicio.py para que no se desincronicen.
 Uso: python paginas.py   (regenera también index.html)
 """
+from hashlib import sha256
+
 import inicio as A
 from sitio_comun import *
 
@@ -12,10 +14,17 @@ FIRMA = f'<a href="https://kgstudio.top/#kevin" rel="author">Kevin Gonzalez</a> 
 FICHAS = {'/': (A.TITLE, A.DESC, [ruta_foto('estilo-grafito.jpg'), ruta_foto('torre-ventilador.jpg')])}
 
 
+def recurso_versionado(ruta):
+    version = sha256(Path(REPO, ruta.lstrip('/')).read_bytes()).hexdigest()[:12]
+    return f'{ruta}?v={version}'
+
+
 def documento(url, titulo, desc, cuerpo, migas, entidad, *, mensaje, imagenes, imagen_alt, tipo='website', detalle=False):
     assert len(desc) <= 160, (url, len(desc))
     assert len(titulo) <= 70, (url, len(titulo))
     canonica = BASE + url
+    recursos = ('/styles.css', '/main.js')
+    css, js = (recurso_versionado(ruta) for ruta in recursos) if url.startswith('/casos/') else recursos
     imagenes_publicas = [ruta_foto(src, detalle=detalle) for src in imagenes]
     FICHAS[url] = (titulo, desc, imagenes_publicas)
     migas_obj = {'@id': canonica + '#migas', **migas_ld(migas)}
@@ -47,7 +56,7 @@ def documento(url, titulo, desc, cuerpo, migas, entidad, *, mensaje, imagenes, i
 <meta name="theme-color" content="#121214">
 <link rel="icon" href="{FAVICON}">
 {FUENTES}
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="{css}">
 {lds}
 </head>
 <body class="interna">
@@ -66,7 +75,7 @@ def documento(url, titulo, desc, cuerpo, migas, entidad, *, mensaje, imagenes, i
 {flota}
 
 <script src="/datos.js" defer></script>
-<script src="/main.js" defer></script>
+<script src="{js}" defer></script>
 </body>
 </html>
 '''.replace(f'data-msg="{E(MSG)}"', f'data-msg="{E(mensaje)}"')
