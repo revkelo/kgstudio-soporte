@@ -527,3 +527,90 @@ button { font: inherit; color: inherit; }
   .flota { right: 20px; bottom: 20px; }
   .flota-btn { width: 56px; height: 56px; }
 }
+
+/* ── Hero y cifras centrados ─────────────────────────────────
+   La imagen ya no se sale por la derecha: queda dentro del mismo
+   margen que el texto, y la tarjeta no pisa la línea de las pestañas. */
+.vis-big { right: 0; width: 100%; max-width: none; border-radius: 28px; }
+.slide-grid { padding-bottom: 32px; }
+.stats-grid > div, .stats-grid > div:first-child { padding: 26px 20px; text-align: center; }
+
+/* ── Portátiles (hasta 1440 px, que con escala al 150 % es casi todo
+   portátil): todo un punto más chico para que no se sienta gigante. */
+@media (min-width: 761px) and (max-width: 1440px) {
+  body { font-size: 16px; }
+  .nav-in { height: 72px; }
+  .marca-txt .k { font-size: 22px; }
+  .gauge { width: 34px; height: 34px; }
+  .nav-links { font-size: 15px; gap: 24px; }
+  .nav-cta { padding: 10px 18px; font-size: 14px; }
+
+  .lema { font-size: 20px; }
+  .slide h1, .slide h2 { font-size: clamp(34px, 3.9vw, 54px); }
+  .lead { font-size: 17px; }
+  .btn-lg { padding: 14px 24px; font-size: 17px; }
+  .ghost { padding: 13px 22px; font-size: 16px; }
+  .vis { height: 480px; }
+  .vis-big { height: 410px; }
+  .vis-card { width: 280px; }
+  .vis-card img { height: 150px; }
+  .vis-card-pie b { font-size: 24px; }
+  .hero-tabs b { font-size: 17px; }
+  .flecha { width: 44px; height: 44px; font-size: 19px; }
+
+  .stats-grid b { font-size: 32px; }
+  .stats-grid span { font-size: 14px; }
+  .marquee { padding: 14px 0; }
+  .marquee-pista { font-size: 24px; }
+
+  .sec { padding: 72px 0; }
+  .sec-head { margin-bottom: 30px; }
+  .sec-head h2, .zona h2, .faq h2 { font-size: clamp(32px, 3.6vw, 48px); }
+  .sec-lead { font-size: 17px; }
+
+  .pc-tabs button { padding: 11px 18px; font-size: 15px; }
+  .pc-panel > img { min-height: 420px; }
+  .pc-cuerpo { padding: 32px 36px; gap: 14px; }
+  .pc-cuerpo h3 { font-size: 32px; }
+  .pc-cuerpo p { font-size: 16px; }
+  .checks { font-size: 14.5px; }
+
+  .rad-card { width: 340px; }
+  .rad-foto img { height: 190px; }
+  .rad-cuerpo h3 { font-size: 21px; }
+  .rad-cuerpo p { font-size: 15px; }
+  .est { width: 280px; }
+  .guia { width: 290px; }
+  .guia h3 { font-size: 19px; }
+
+  .tablet { padding: 14px; border-radius: 30px; }
+  .caso-sel b { font-size: 16px; }
+  .caso-sel img { height: 90px; }
+  .cifras dd { font-size: 22px; }
+
+  .tabla th, .tabla td { padding: 15px 22px; }
+  .tabla tbody th { font-size: 15.5px; }
+  .tabla tbody .t-rei { font-size: 19px; }
+
+  .pasos .num { width: 52px; height: 52px; font-size: 20px; }
+  .pasos::before, .pasos::after { top: 24px; left: 26px; }
+  .pasos h3 { font-size: 21px; }
+  .pasos-bajo { margin-top: 48px; }
+  .foto-trabajo { height: 320px; }
+  .jornada { padding: 28px; }
+  .jornada h3 { font-size: 28px; }
+
+  .mapa { height: 360px; }
+  .qa { padding: 18px 0; }
+  .qa h3 { font-size: 18px; }
+  .qa p { font-size: 16px; }
+
+  .cta { padding: 64px 0; }
+  .cta .k { font-size: clamp(38px, 4.4vw, 60px); }
+  .cta p + p { font-size: 17px; }
+  .cta .btn { font-size: 18px; padding: 16px 28px; }
+
+  .pie { padding-top: 56px; font-size: 14.5px; }
+  .pie-marca .k { font-size: 22px; }
+}
+@media (min-width: 761px) { .vis-pill { left: auto; right: 24px; top: 24px; } }
