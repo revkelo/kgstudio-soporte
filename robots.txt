@@ -5,7 +5,4 @@
 User-agent: *
 Allow: /
 
-# Las tarjetas de presentación son una hoja para imprimir, no una página.
-Disallow: /tarjetas.html
-
 Sitemap: https://reinicia.kgstudio.top/sitemap.xml

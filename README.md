@@ -1,27 +1,24 @@
 # Reinicia
 
-Mantenimiento de computadores para los vecinos del conjunto.
+Mantenimiento de computadores y radios Android de carro para los vecinos del conjunto.
 <https://reinicia.kgstudio.top> (también responde en `pc.kgstudio.top`).
 
 Sitio estático puro (HTML + CSS + JS, sin build) desplegado en Vercel. Cada push a
 `main` publica en producción.
 
-## Lo único que falta: el número
+## El número
 
-Todo sale de `datos.js`, y de ahí lo leen la landing y la hoja de tarjetas. Antes
-estaba escrito en dos archivos, que es la forma segura de acabar repartiendo
-tarjetas con un número viejo.
+Todo sale de `datos.js`, y de ahí lo lee la landing.
 
 ```js
-whatsapp: '57XXXXXXXXXX',   // internacional, sin + ni espacios: 57 + celular
+whatsapp: '573053167955',   // internacional, sin + ni espacios: 57 + celular
 torre: '',                  // vacío = la página no menciona torre
 ```
 
-**Mientras el número diga `XXXX`, la página no se rompe:** cada botón cae al correo
-y cambia su propio texto ("Escríbeme por correo" en vez de "por WhatsApp"). Un CTA
-que promete WhatsApp y abre un error de WhatsApp es peor que no tenerlo.
-
-El día que tengas el número, cambias esa línea y todo se reconecta solo.
+Todos los botones abren WhatsApp (`wa.me`) con un mensaje distinto según el
+servicio. Si el número queda mal escrito, la página no se rompe: cada botón cae
+al correo y cambia su propio texto ("Escríbeme por correo"). Un CTA que promete
+WhatsApp y abre un error de WhatsApp es peor que no tenerlo.
 
 ## SEO local (Google Maps)
 
@@ -33,46 +30,59 @@ schema y pie de página- dicen exactamente lo mismo a propósito. Si cambias uno
 cambia los tres o Google deja de unir la ficha con el sitio.
 
 Reinicia no se declara como otro negocio, sino como el `Service` que presta
-kgstudio, con su catálogo de precios (60/50/30 mil). Cuando muevas un precio en
-`index.html`, muévelo también en el `OfferCatalog`.
+kgstudio, con su catálogo de servicios (sin precios: el valor se da después de
+revisar). Si agregas o quitas un servicio en `index.html`, hazlo también en el
+`OfferCatalog`.
 
 Pendientes que no se resuelven desde el código:
 
-- Falta `og:image`: al compartir el enlace por WhatsApp sale sin miniatura. Basta
-  una imagen de 1200×630 en la raíz y su `<meta property="og:image">`.
-- Falta `telephone` en el schema hasta que exista el número del negocio.
 - El `sameAs` ya cita la ficha por su MID (`/g/11zds2s_mr`); falta `hasMap` con
   el enlace directo al mapa.
 - La página sigue sin reseñas, y así debe quedarse hasta tener clientes reales
   que las autoricen (ver más abajo).
+
+## Radios Android de carro
+
+El segundo nicho: formateo y recuperación, optimización y personalización de
+radios Android chinos. Tiene su propia tarjeta en Servicios (`#radios`), los
+dos casos reales en Antes y después (`#casos`) y la galería de estilos
+(`#estilos`). En el schema es un segundo `Service` (`#radios`) con su propio
+`OfferCatalog`. Las preguntas van en dos columnas, computador y radio; el
+texto del `FAQPage` y el de la página tienen que decir exactamente lo mismo.
+
+Las capturas de radios son pantallazos de la propia pantalla (1024×600,
+reducidos a 800×469), no de bancos de imágenes.
 
 ## Archivos
 
 | Archivo | Qué hace |
 | --- | --- |
 | `index.html` | La landing completa |
-| `styles.css` | Estilos y tokens |
+| `styles.css` | Estilos y tokens de la marca Pista |
+| `og.png` | La miniatura al compartir el enlace (1200×630) |
 | `datos.js` | Número, torre y contacto. **El único archivo con datos** |
-| `main.js` | Contacto, tarjeta de diagnóstico, la secuencia y las apariciones al scroll |
-| `img/` | Las seis fotos, descargadas. Ver abajo |
-| `tarjetas.html` | Tarjetas de presentación 90×55 mm, listas para imprimir o exportar a PDF |
-| `robots.txt` | Rastreo abierto menos las tarjetas, y ruta del sitemap |
+| `main.js` | Botones de contacto, el botón de los 11 estilos y las apariciones al scroll |
+| `img/` | Las fotos de PC y las capturas de radios, descargadas. Ver abajo |
+| `robots.txt` | Rastreo abierto y ruta del sitemap |
 | `sitemap.xml` | La portada, con el host canónico (`reinicia.`, no `pc.`) |
 
 ## Las fotos
 
-Tres, en `img/`, y cada una hace un trabajo que el texto no hacía:
+En `img/`, y cada una hace un trabajo que el texto no hacía:
 
 | Archivo | Dónde | Qué enseña |
 | --- | --- | --- |
-| `placa-desmontada.jpg` | Qué incluye | Un portátil destapado de verdad, justo encima de la secuencia |
+| `torre-ventilador.jpg` | Hero | La puerta "Mi computador": un técnico con el disipador de una torre |
 | `portatil-abierto.jpg` | Cómo funciona | Unas manos trabajando: el paso 03, que es el que el dueño del equipo no ve |
-| `torre-ventilador.jpg` | Jornada del mes | Una torre abierta, en la mitad de la tarjeta que estaba vacía |
 | `svc-portatil.jpg` | Servicios | La tarjeta de portátil |
 | `svc-torre.jpg` | Servicios | La tarjeta de torre |
 | `svc-software.jpg` | Servicios | La tarjeta de solo software |
+| `radio-fabrica.jpg` | Radios | Tarjeta de formateo: un radio chino como viene de fábrica |
+| `radio-sandero-antes.jpg` / `-despues.jpg` | Hero, Radios, Antes y después | Caso Renault Sandero (placa difuminada); el "después" es también la puerta "El radio de mi carro" |
+| `radio-frontier-antes.jpg` / `-despues.jpg` | Radios | Caso Nissan Frontier; el "después" va también en la tarjeta de optimización |
+| `estilo-*.jpg` (11) | Estilos | Galería "Escoge cómo se ve tu radio". Son diseños de ejemplo generados con IA (Gemini), no capturas de clientes, y la página lo dice |
 
-Son de [Unsplash](https://unsplash.com/license), cuya licencia permite uso
+Las de PC son de [Unsplash](https://unsplash.com/license), cuya licencia permite uso
 comercial y no exige atribución.
 
 **Están descargadas, no enlazadas.** Una foto servida desde el dominio de un
@@ -81,51 +91,29 @@ sitio, y un enlace que se rompe el día que ese banco cambie de reglas o de
 formato de URL. Pesan poco y viajan con el repo.
 
 Todas llevan `width` y `height` en el HTML para que el navegador reserve el
-hueco antes de descargarlas, y `loading="lazy"` porque ninguna está en la
-primera pantalla. El `alt` describe lo que se ve, no repite el titular de al
+hueco antes de descargarlas, y `loading="lazy"` salvo las dos del hero, que se
+ven al abrir la página y se piden primero. El `alt` describe lo que se ve, no repite el titular de al
 lado.
 
-## La secuencia
+## La marca: "Pista"
 
-La sección **Qué le pasa a tu equipo mientras esperas** son seis cuadros que
-avanzan con la rueda del ratón: la sección mide seis pantallas de alto y lo de
-dentro se queda pegado arriba, así que scrollear no baja la página, pasa el
-cuadro.
+Asfalto `#121214`, naranja `#FF5B1F` y hueso `#F2EEE8`, con grafito `#2A2B30` y
+acero `#8A8F98` de apoyo. Títulos en **Kanit cursiva 800, en mayúsculas**; texto
+en Kanit; detalles (etiquetas, cifras, chips) en JetBrains Mono. El logo es un
+tacómetro con la aguja naranja arriba: el equipo vuelve a ir a toda máquina.
+Bajo el nombre va "Computadores y pantallas" (no "taller").
 
-Los seis comparten el mismo chasis dibujado y lo único que cambia es qué capas
-se ven: la tapa, los tornillos, lo de adentro, el polvo, la pasta vieja, la
-pasta nueva y el termómetro. Es un solo dibujo con estados, no seis dibujos
-sueltos, que es lo que se acaba contradiciendo cuando se retoca uno.
+El lema es **"Tu PC y tu radio, a toda máquina."** Se ve como titular, pero el
+`<h1>` empieza con "Mantenimiento de computadores y radios Android en Bogotá",
+que es lo que la gente busca; el lema va dentro del mismo `<h1>`, debajo.
 
-`main.js` no pinta nada: traduce lo scrolleado a un número de cuadro y lo
-escribe en `data-paso` de la sección. Todo lo que se ve lo decide el CSS a
-partir de ese atributo. Así el estado es **un** dato que se lee en el
-inspector, y las transiciones las anima el navegador en vez de un bucle en
-JavaScript.
+Todos los colores y tipos están como variables al principio de `styles.css`.
 
-El termómetro aparece dos veces, no una: caliente en el cuadro del hallazgo y
-frío en el del cierre. Con una sola lectura no habría con qué compararla.
-
-Con `prefers-reduced-motion` la sección no se pega ni avanza: se ve como lo
-que es por debajo, una lista de seis pasos con el equipo abierto al lado.
-
-## La tarjeta de diagnóstico
-
-Es la pieza central del hero: un interruptor **Antes / Después** que mueve tres barras
-(temperatura, arranque, espacio) entre el estado de un equipo descuidado y el de uno
-recién mantenido. Vende el resultado sin necesidad de explicarlo.
-
-Las cifras son de un equipo típico, no medidas de un cliente real, y la propia tarjeta
-lo dice al pie. Están en `main.js`, en el objeto `STATE`:
-
-```js
-const STATE = {
-  despues: { temp: ['54°C', 30], ... },
-  antes:   { temp: ['87°C', 94], ... },
-};
-```
-
-Cada valor es `[texto, porcentaje de la barra]`.
+La página va así: hero con dos "puertas" (computador y radio), franja de
+confianza, servicios en dos tarjetas, antes y después (cifras del PC + Sandero
++ Frontier), estilos de pantalla (seis a la vista y un botón que muestra los
+once), cómo funciona, jornada del mes, preguntas en dos columnas, cierre y pie.
+En celular sale una barra fija abajo para escribir por WhatsApp.
 
 ## Sobre testimonios
 
@@ -133,23 +121,6 @@ La página **no** lleva reseñas. Cuando tengas clientes reales, pídeles una fr
 nombre con autorización, y se agrega una sección con las de verdad. Publicar
 testimonios inventados en una página que cobra por un servicio es engañar a quien
 llega a contratarte.
-
-## Tarjetas de presentación
-
-Ya no están en la landing. Estaban en una sección propia con la tarjeta
-dibujada a proporción real, el QR y un `.vcf`, y no sumaba: el contacto ya está
-en la cabecera, en el titular y en el cierre, que es donde la gente lo busca.
-
-Se imprimen desde `/tarjetas.html`, que es una hoja aparte con sus propios
-estilos y no depende de la landing. Revisa que el QR y el número estén bien y
-usa **Imprimir → Guardar como PDF**. Están a tamaño real (90 × 55 mm) con guía
-de corte punteada. Para litografía, pide 3 mm de sangrado.
-
-El número y la torre salen de `datos.js` y de ningún otro sitio. Antes se
-podían sobreescribir con `?editar`, que guardaba el cambio en el navegador para
-poder imprimir sin desplegar; ese editor se fue con la sección, y con él la
-mina de que un valor viejo guardado en un navegador siguiera pisando a
-`datos.js` para siempre.
 
 
 ## Ver en local

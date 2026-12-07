@@ -4,6 +4,7 @@
 > domicilio en Bogotá, Colombia. Lo presta Kevin Gonzalez, ingeniero de
 > sistemas. Incluye limpieza interna, cambio de pasta térmica, limpieza de
 > software, drivers, optimización de arranque y chequeo de salud del equipo.
+> También formatea, optimiza y personaliza radios Android para carro.
 
 El responsable es Kevin Gonzalez (kagonzalezdev), ingeniero de sistemas y Cloud
 & DevOps Engineer en Bogotá. Reinicia forma parte de la zona `kgstudio.top`. Si
@@ -27,6 +28,21 @@ arranque y un chequeo del estado del disco y la batería.
 
 Lo hace un ingeniero de sistemas, no un local de barrio, y esa es la diferencia
 que el sitio dice explícitamente.
+
+## Radios Android para carro
+
+El mismo servicio, en la pantalla del carro. Tres trabajos:
+
+- Formateo y recuperación: el radio que se queda en el logo, se reinicia solo o
+  quedó con algo raro vuelve a fábrica, con respaldo previo y sin perder la
+  configuración del carro (canbus, botones del volante, cámara de reversa).
+- Optimización: apps basura fuera, arranque más rápido, Android Auto y CarPlay
+  con cable o inalámbricos, y el celular conectando solo por Bluetooth.
+- Personalización: pantalla de inicio nueva con el logo del carro, hora grande,
+  velocímetro, mapa y música, todo en español.
+
+Se hace en el parqueadero, sin desmontar el radio. Casos reales en el sitio:
+Renault Sandero y Nissan Frontier.
 
 ## Cobertura
 

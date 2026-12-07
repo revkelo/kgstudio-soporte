@@ -1,17 +1,15 @@
 /* ============================================================
    Reinicia - datos del negocio
    ------------------------------------------------------------
-   El ÚNICO archivo que hay que tocar. Lo cargan la landing y la
-   hoja de tarjetas, así que el número vive en un solo lugar: antes
-   estaba escrito dos veces y era cuestión de tiempo que quedaran
-   distintos, que es la peor forma de tener un número de contacto.
+   El ÚNICO archivo que hay que tocar: el número vive en un solo
+   lugar y la landing lo lee de aquí.
    ============================================================ */
 
 window.REINICIA = {
   // Celular en formato internacional, sin +, espacios ni guiones.
-  // Colombia = 57 seguido de los 10 dígitos. Mientras diga XXXX la
-  // página cae al correo sola: nunca manda a un wa.me roto.
-  whatsapp: '57XXXXXXXXXX',
+  // Colombia = 57 seguido de los 10 dígitos (305 316 7955). Si este número
+  // queda mal escrito, la página cae al correo sola: nunca manda a un wa.me roto.
+  whatsapp: '573053167955',
 
   // Número de torre dentro del conjunto. Vacío = no se menciona.
   torre: '',
@@ -24,7 +22,7 @@ window.REINICIA = {
   mensajeGenerico: 'Hola Kevin, quiero agendar un mantenimiento de mi computador.',
 };
 
-/* ── Utilidades que ambas páginas comparten ────────────────── */
+/* ── Utilidades de contacto ────────────────────────────────── */
 
 /** Un número servible son 57 + 10 dígitos. El placeholder no pasa. */
 window.REINICIA.numeroValido = function (numero) {

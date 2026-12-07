@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mantenimiento de computadores en Bogotá · Reinicia (kgstudio)</title>
-<!-- 204 caracteres se cortaban a 160 en el resultado de busqueda. Esta cabe. -->
-<meta name="description" content="Mantenimiento de computadores a domicilio en Bogotá, hecho por un ingeniero de sistemas. Reviso el equipo, te digo qué tiene y qué vale antes de tocarlo. Garantía de 8 días.">
+<title>Mantenimiento de PC y radios Android en Bogotá | Reinicia</title>
+<meta name="description" content="Mantenimiento de computadores y radios Android de carro en Bogotá: formateo, Android Auto y CarPlay. Ingeniero de sistemas, precio antes de tocarlo.">
 <link rel="canonical" href="https://reinicia.kgstudio.top/">
 <meta name="author" content="Kevin Gonzalez">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -14,20 +13,21 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reinicia.kgstudio.top/">
 <meta property="og:site_name" content="Reinicia · kgstudio">
-<meta property="og:title" content="Reinicia · Mantenimiento de computadores en Bogotá">
+<meta property="og:title" content="Reinicia · Tu PC y tu radio, a toda máquina">
+<meta property="og:description" content="Mantenimiento de computadores y radios Android de carro en Bogotá. Lo hace un ingeniero de sistemas y te dice el precio antes de tocarlo.">
 <meta property="og:image" content="https://reinicia.kgstudio.top/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="reinicia - mantenimiento de computadores a domicilio en Bogotá">
+<meta property="og:image:alt" content="Reinicia: mantenimiento de computadores y radios Android en Bogotá">
+<meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://reinicia.kgstudio.top/og.png">
-<meta property="og:description" content="Limpieza, pasta térmica y optimización, con garantía de 8 días. Lo hace un ingeniero de sistemas, no un local de esquina.">
-<meta property="og:locale" content="es_CO">
-<meta name="theme-color" content="#12B8A6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230E1A22'/%3E%3Cg fill='none' stroke='%2312B8A6' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M71.6 28.1 A34 34 0 1 1 48.4 28.1'/%3E%3Cline x1='60' y1='20' x2='60' y2='54'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#121214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23121214'/%3E%3Cg transform='translate(0 -6)'%3E%3Cpath d='M18 92 A42 42 0 0 1 102 92' fill='none' stroke='%23F2EEE8' stroke-width='12' stroke-linecap='round'/%3E%3Cline x1='60' y1='92' x2='88' y2='56' stroke='%23FF5B1F' stroke-width='11' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='92' r='11' fill='%23FF5B1F'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/torre-ventilador.jpg">
 <link rel="stylesheet" href="styles.css">
 
 <!--
@@ -51,8 +51,9 @@
       "name": "kgstudio",
       "alternateName": ["KG Studio", "Reinicia"],
       "url": "https://kgstudio.top/",
-      "description": "Mantenimiento de computadores y desarrollo de software en Bogotá, a cargo del ingeniero de sistemas Kevin Gonzalez.",
+      "description": "Mantenimiento de computadores, radios Android para carro y desarrollo de software en Bogotá, a cargo del ingeniero de sistemas Kevin Gonzalez.",
       "email": "kgagudelo@gmail.com",
+      "telephone": "+57 305 316 7955",
       "currenciesAccepted": "COP",
       "paymentAccepted": "Efectivo, Nequi, Daviplata, transferencia",
       "knowsLanguage": ["es", "en"],
@@ -76,7 +77,10 @@
         "https://github.com/revkelo",
         "https://www.linkedin.com/in/kagonzalezdev"
       ],
-      "makesOffer": { "@id": "https://reinicia.kgstudio.top/#servicio" }
+      "makesOffer": [
+        { "@id": "https://reinicia.kgstudio.top/#servicio" },
+        { "@id": "https://reinicia.kgstudio.top/#radios" }
+      ]
     },
     {
       "@type": "Person",
@@ -126,12 +130,50 @@
       }
     },
     {
+      "@type": "Service",
+      "@id": "https://reinicia.kgstudio.top/#radios",
+      "name": "Reinicia - radios Android para carro",
+      "serviceType": "Formateo, optimización y personalización de radios Android para carro",
+      "url": "https://reinicia.kgstudio.top/#radios",
+      "description": "Formateo y recuperación, optimización y personalización de pantallas Android para carro: Android Auto y CarPlay con y sin cable, apps basura fuera, pantalla de inicio a tu gusto y todo en español.",
+      "provider": { "@id": "https://kgstudio.top/#kgstudio" },
+      "areaServed": { "@type": "City", "name": "Bogotá" },
+      "availableLanguage": "es",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Radios Android para carro",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Formateo y recuperación de radio Android",
+            "description": "Para el radio que se queda en el logo, se reinicia solo o quedó con algo raro: vuelve a fábrica con respaldo previo y sin perder la configuración del carro.",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Optimización de radio Android",
+            "description": "Apps basura fuera, arranque más rápido, Android Auto y CarPlay con cable o inalámbricos, y el celular conectando solo por Bluetooth.",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Personalización de radio Android",
+            "description": "Pantalla de inicio nueva con el logo de tu carro, hora grande, velocímetro, mapa y música a la mano, todo en español y con letras que se leen manejando.",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      }
+    },
+    {
       "@type": "WebPage",
       "@id": "https://reinicia.kgstudio.top/#pagina",
       "url": "https://reinicia.kgstudio.top/",
-      "name": "Mantenimiento de computadores en Bogotá · Reinicia",
+      "name": "Mantenimiento de PC y radios Android en Bogotá | Reinicia",
       "inLanguage": "es-CO",
-      "about": { "@id": "https://reinicia.kgstudio.top/#servicio" },
+      "about": [
+        { "@id": "https://reinicia.kgstudio.top/#servicio" },
+        { "@id": "https://reinicia.kgstudio.top/#radios" }
+      ],
       "author": { "@id": "https://kgstudio.top/#kevin" },
       "publisher": { "@id": "https://kgstudio.top/#kgstudio" }
     }
@@ -139,6 +181,9 @@
 }
 </script>
 
+<!-- Estas preguntas son las mismas de la sección Preguntas, palabra por
+     palabra. Si cambias una respuesta en la página, cámbiala aquí igual:
+     Google compara los dos textos. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -146,13 +191,95 @@
   "@id": "https://reinicia.kgstudio.top/#faq",
   "url": "https://reinicia.kgstudio.top/",
   "inLanguage": "es-CO",
-  "about": { "@id": "https://reinicia.kgstudio.top/#servicio" },
+  "about": [
+    {
+      "@id": "https://reinicia.kgstudio.top/#servicio"
+    },
+    {
+      "@id": "https://reinicia.kgstudio.top/#radios"
+    }
+  ],
   "mainEntity": [
-    { "@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": { "@type": "Answer", "text": "Depende del equipo y de la falla, así que no pongo una lista que después no se cumpla. Escríbeme, reviso el caso y te doy el valor exacto antes de tocar nada. Preguntar no cuesta." } },
-    { "@type": "Question", "name": "¿Pierdo mis archivos?", "acceptedAnswer": { "@type": "Answer", "text": "No. Antes de formatear o cambiar un disco hago una copia de tus documentos, fotos y descargas, y te la entrego junto con el equipo." } },
-    { "@type": "Question", "name": "¿Cuánto se demora?", "acceptedAnswer": { "@type": "Answer", "text": "El mantenimiento toma entre 40 y 60 minutos. Si hay que cambiar una pieza depende del repuesto, y te aviso el tiempo estimado cuando te paso el precio." } },
-    { "@type": "Question", "name": "¿Atienden Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Sí para software, respaldos y configuración. Para cambio de piezas trabajo sobre todo equipos Windows: si es un Mac, escríbeme y te digo de una si puedo o no." } },
-    { "@type": "Question", "name": "¿Dan garantía?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, 8 días sobre el mantenimiento. Si algo falla por lo que hice, lo reviso sin costo. Los repuestos van con la garantía del fabricante." } }
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende del equipo y de la falla, así que no pongo una lista que después no se cumpla. Escríbeme, reviso el caso y te doy el valor exacto antes de tocar nada. Preguntar no cuesta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pierdo mis archivos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Antes de formatear o cambiar un disco hago una copia de tus documentos, fotos y descargas, y te la entrego junto con el equipo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto se demora?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El mantenimiento toma entre 40 y 60 minutos. Si hay que cambiar una pieza depende del repuesto, y te aviso el tiempo estimado cuando te paso el precio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Atienden Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí para software, respaldos y configuración. Para cambio de piezas trabajo sobre todo equipos Windows: si es un Mac, escríbeme y te digo de una si puedo o no."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dan garantía?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, 8 días sobre el mantenimiento. Si algo falla por lo que hice, lo reviso sin costo. Los repuestos van con la garantía del fabricante."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿También arreglan radios Android de carro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Formateo, optimización y personalización de las pantallas Android que vienen en los carros o que se instalan después: Android Auto y CarPlay, apps basura fuera, pantalla de inicio a tu gusto y todo en español. Lo hago en el parqueadero, sin desmontar el radio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Si formatean el radio pierdo el volante o la cámara?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Antes de tocar nada saco respaldo de la configuración del carro (canbus, botones del volante y cámara de reversa) y te lo dejo funcionando igual que antes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Funciona Android Auto sin cable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En muchos radios sí: lo activo y te dejo el celular conectando solo al prender el carro. Si tu radio no lo soporta, te lo digo antes de cobrarte y lo dejamos con cable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hay que desmontar el radio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Todo se hace desde la misma pantalla, en el parqueadero, sin quitar el radio del tablero ni tocar cables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mi radio dice Android 12, ¿es verdad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Muchas veces no. Varios radios muestran una versión de Android más nueva que la que tienen de verdad. Te digo cuál es la real y qué puede correr, para que sepas qué esperar de él."
+      }
+    }
   ]
 }
 </script>
@@ -161,432 +288,189 @@
 
 <a class="skip" href="#servicios">Ir a los servicios</a>
 
-<!-- NAV -->
 <header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top">
-      <svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#12B8A6" stroke-width="11" stroke-linecap="round"><path d="M71.6 28.1 A34 34 0 1 1 48.4 28.1"/><line x1="60" y1="20" x2="60" y2="54"/></g></svg>
-      <span class="brand-text">Reinicia<small>Mantenimiento de PC</small></span>
-    </a>
-
+  <div class="wrap nav-in">
+    <a class="marca" href="#top" aria-label="Reinicia, inicio"><svg viewBox="0 5 120 120" aria-hidden="true"><path d="M12 90 A48 48 0 0 1 108 90" fill="none" stroke="#F2EEE8" stroke-width="12" stroke-linecap="round"/><g stroke="#F2EEE8" stroke-width="6" stroke-linecap="round"><line x1="26" y1="56" x2="33" y2="62"/><line x1="60" y1="34" x2="60" y2="44"/><line x1="94" y1="56" x2="87" y2="62"/></g><line x1="60" y1="90" x2="90" y2="50" stroke="#FF5B1F" stroke-width="11" stroke-linecap="round"/><circle cx="60" cy="90" r="11" fill="#FF5B1F"/></svg><span class="h">Reinicia</span><small class="mono">Computadores y pantallas</small></a>
     <nav class="nav-links" aria-label="Secciones">
-      <a href="#servicios">Servicios</a>
+      <a href="#computador">Computador</a>
+      <a href="#radios">Radio del carro</a>
       <a href="#proceso">Cómo funciona</a>
-      <a href="#jornada">Jornada</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
-
-    <!-- `data-alt` es el texto que se usa mientras no haya numero: el boton
-         cae al correo y lo dice, en vez de prometer un WhatsApp que no abre. -->
-    <a class="nav-cta" data-wa data-alt="Correo" data-msg="Hola Kevin, quiero agendar un mantenimiento de mi computador.">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.27.49-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z"/></svg>
-      <span data-rotulo>WhatsApp</span>
-    </a>
+    <a class="btn" data-wa data-alt="Correo" data-msg="Hola Kevin, quiero preguntar por el mantenimiento de mi computador o el radio de mi carro."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.27.49-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z"/></svg><span data-rotulo>WhatsApp</span></a>
   </div>
 </header>
 
 <main id="top">
 
-<!-- HERO -->
-<section class="hero">
+<section class="hero oscuro">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Mantenimiento en tu propio conjunto</span>
-      <h1>Tu computador<br>rápido y <span class="cool">fresco</span> otra vez.</h1>
-      <p class="lead">Limpieza interna, cambio de pasta térmica y optimización, hechos por un ingeniero de sistemas - sin que tu equipo salga a ningún lado.</p>
-      <p class="sig">Bajas tu equipo, te lo devuelvo volando.</p>
+      <h1 class="h"><span class="h1-seo">Mantenimiento de computadores y radios Android en Bogotá</span><span class="lema">Tu PC y tu radio,<br><span class="o">a toda máquina.</span></span></h1>
+      <p class="hero-lead">Computadores y radios Android de carro. Te digo qué tiene y cuánto vale antes de tocarlo, y pagas cuando lo recibes.</p>
       <div class="hero-ctas">
-        <a class="btn-primary" data-wa data-alt="Escríbeme por correo" data-msg="Hola Kevin, quiero agendar un mantenimiento de mi computador.">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.27.49-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z"/></svg>
-          <span data-rotulo>Escríbeme por WhatsApp</span>
-        </a>
-        <a class="btn-ghost" href="#incluye">Ver qué le hago al equipo</a>
-      </div>
-      <div class="hero-tags">
-        <span>Aquí en el conjunto</span>
-        <span>Garantía de 8 días</span>
-        <span>Tu info intacta</span>
+        <a class="btn" data-wa data-alt="Escríbeme por correo" data-msg="Hola Kevin, quiero preguntar por el mantenimiento de mi computador o el radio de mi carro."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.27.49-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z"/></svg><span data-rotulo>Escríbeme por WhatsApp</span></a>
+        <a class="ghost" href="#servicios">Ver servicios</a>
       </div>
     </div>
-
-    <!-- FIRMA: tarjeta de diagnóstico -->
-    <div class="diag" id="diag">
-      <div class="diag-top">
-        <div>
-          <div class="diag-title"><span class="pulse" aria-hidden="true"></span>Diagnóstico del equipo</div>
-          <div class="diag-sub" id="diagSub">Después del mantenimiento</div>
-        </div>
-        <div class="toggle" role="group" aria-label="Ver antes o después del mantenimiento">
-          <button type="button" id="btnAntes" aria-pressed="false">Antes</button>
-          <button type="button" id="btnDespues" class="on" aria-pressed="true">Después</button>
-        </div>
-      </div>
-
-      <div class="diag-rows">
-        <div class="row">
-          <div class="row-head"><span class="row-label">Temperatura CPU</span><span class="row-val cool" id="vTemp">54°C</span></div>
-          <div class="meter"><i id="mTemp"></i></div>
-        </div>
-        <div class="row">
-          <div class="row-head"><span class="row-label">Tiempo de arranque</span><span class="row-val cool" id="vBoot">24 s</span></div>
-          <div class="meter"><i id="mBoot"></i></div>
-        </div>
-        <div class="row">
-          <div class="row-head"><span class="row-label">Espacio liberado</span><span class="row-val cool" id="vDisk">18.3 GB</span></div>
-          <div class="meter"><i id="mDisk"></i></div>
-        </div>
-      </div>
-
-      <div class="diag-status" id="status">
-        <div class="ico" id="statusIco">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        </div>
-        <div><b id="statusTitle">Fresco y veloz</b><span id="statusSub">Listo para usar</span></div>
-      </div>
-
-      <p class="diag-foot">Cifras de ejemplo de un equipo típico. Las tuyas te las mido y te las muestro.</p>
+    <div class="puertas">
+      <a class="puerta" href="#computador"><img src="img/torre-ventilador.jpg" alt="Técnico cambiando el disipador y el ventilador de un computador en Bogotá" width="1400" height="933" fetchpriority="high"><div><span class="mono">Puerta 1</span><b class="h">Mi computador</b><span>Limpieza, pasta térmica, formateo y optimización. 40 a 60 min.</span></div></a>
+      <a class="puerta" href="#radios"><img src="img/radio-sandero-despues.jpg" alt="Radio Android de un Renault Sandero con pantalla de inicio personalizada" width="800" height="469" fetchpriority="high"><div><span class="mono" style="color:#8A8F98">Puerta 2</span><b class="h">El radio de mi carro</b><span>Formateo, Android Auto y CarPlay, pantalla a tu gusto.</span></div></a>
     </div>
-
   </div>
 </section>
 
-<!-- SERVICIOS -->
-<section class="services" id="servicios">
+<section class="franja" aria-label="Por qué conmigo">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Servicios</span>
-      <h2>Escoges qué necesita tu equipo.</h2>
-      <p>Cada servicio dice exactamente qué le hago y cuánto me toma. El valor depende del equipo y de la falla, así que lo reviso y te lo digo antes de tocar nada.</p>
-    </div>
-    <div class="svc-grid">
-
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg></div>
-        <img class="svc-foto" src="img/svc-portatil.jpg" alt="Un portátil abierto sobre la mesa de trabajo, con sus componentes a la vista." width="760" height="420" loading="lazy" decoding="async">
-        <h3>Portátil</h3>
-        <p>Desarme, limpieza interna, cambio de pasta térmica, limpieza de software, drivers y optimización de arranque.</p>
-        <div class="card-meta"><span class="chip">40 a 60 min</span><span class="chip">Garantía 8 días</span></div>
-        <a class="card-cta" data-wa data-msg="Hola Kevin, quiero un mantenimiento para mi portátil.">Pedir este →</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="9" height="18" rx="1.5"/><path d="M17 7h3v10h-3M7 7h2M7 11h2"/></svg></div>
-        <img class="svc-foto" src="img/svc-torre.jpg" alt="Primer plano del ventilador de refrigeración de una tarjeta dentro de una torre." width="760" height="420" loading="lazy" decoding="async">
-        <h3>Torre / Escritorio</h3>
-        <p>Limpieza interna a fondo, pasta térmica, revisión de ventiladores, limpieza de software y optimización.</p>
-        <div class="card-meta"><span class="chip">40 a 60 min</span><span class="chip">Garantía 8 días</span></div>
-        <a class="card-cta" data-wa data-msg="Hola Kevin, quiero un mantenimiento para mi torre de escritorio.">Pedir este →</a>
-      </div>
-
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-        <img class="svc-foto" src="img/svc-software.jpg" alt="Primer plano de un teclado de computador iluminado." width="760" height="420" loading="lazy" decoding="async">
-        <h3>Solo software</h3>
-        <p>Sin abrir el equipo: limpieza lógica, quitar basura, optimización de arranque, actualizaciones y antivirus.</p>
-        <div class="card-meta"><span class="chip">30 a 40 min</span><span class="chip">Sin abrir el equipo</span></div>
-        <a class="card-cta" data-wa data-msg="Hola Kevin, quiero el servicio de solo software.">Pedir este →</a>
-      </div>
-
-    </div>
-    <p class="price-note reveal">Todo incluye un chequeo de salud (disco, batería y temperaturas) con recomendaciones. Si son varios equipos de la misma casa, o me llegas por un vecino, te lo tengo en cuenta.</p>
+    <div><b class="h">Ingeniero de sistemas</b><span>Es mi profesión, no un curso.</span></div>
+    <div><b class="h">Precio antes de tocar</b><span>Reviso, te digo y tú decides.</span></div>
+    <div><b class="h">Respaldo primero</b><span>Tus archivos y la config del carro.</span></div>
+    <div><b class="h">Garantía de 8 días</b><span>Pagas cuando lo recibes.</span></div>
   </div>
 </section>
 
-<!-- QUÉ INCLUYE -->
-<section id="incluye">
+<section class="sec" id="servicios">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Qué incluye</span>
-      <h2>Todo esto, en cada mantenimiento.</h2>
-      <p>Para que sepas exactamente qué le van a hacer a tu equipo antes de entregarlo.</p>
-    </div>
-
-    <!-- ── EL CORTE ─────────────────────────────────────────────────────
-         La página era una lista de cosas que pasan dentro de una tapa que
-         el dueño del equipo nunca abre. Este es el mismo texto, dibujado:
-         dónde está cada pieza que se toca y por qué se calienta.
-
-         Va dibujado y no fotografiado a propósito. Una foto de un portátil
-         destapado es de un portátil concreto -el de alguien- y aquí no hay
-         ninguno que enseñar; el dibujo señala lo que hace falta señalar y
-         no envejece con el modelo. -->
-    <figure class="corte-foto solo">
-      <img src="img/placa-desmontada.jpg" alt="Un portátil destapado por debajo: la batería arriba, la placa azul en el medio y los dos ventiladores unidos por los tubos de cobre del disipador."
-           width="1400" height="1050" loading="lazy" decoding="async">
-      <figcaption>Así se ve cuando sale la tapa. Abajo, lo que pasa ahí dentro.</figcaption>
-    </figure>
-
-    <ul class="checks">
-      <li class="reveal"><b>Limpieza interna</b><span>Ventiladores, disipador y tarjeta, con aire y herramienta antiestática.</span></li>
-      <li class="reveal"><b>Pasta térmica nueva</b><span>Se retira la vieja y se aplica pasta fresca. Es lo que baja la temperatura de verdad.</span></li>
-      <li class="reveal"><b>Limpieza de software</b><span>Programas basura, arranque automático y archivos temporales fuera.</span></li>
-      <li class="reveal"><b>Actualizaciones y drivers</b><span>Windows y controladores al día, que es la mitad de la lentitud.</span></li>
-      <li class="reveal"><b>Chequeo de salud</b><span>Estado del disco, la batería y las temperaturas, con lo que te recomiendo hacer.</span></li>
-      <li class="reveal"><b>Informe al entregar</b><span>Te cuento qué encontré y qué hice, sin tecnicismos.</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ── LA SECUENCIA ─────────────────────────────────────────────────
-     La hora de mantenimiento, cuadro a cuadro, y la que manda es la rueda
-     del ratón: la sección se queda quieta mientras se scrollea y el dibujo
-     avanza de paso en paso. Es lo que el dueño del equipo no ve nunca,
-     porque pasa con la tapa fuera y él no está delante.
-
-     Los seis cuadros comparten el mismo chasis dibujado; lo que cambia es
-     qué capas se ven. Así no hay seis dibujos que se contradigan entre
-     ellos cuando uno se retoca, que es lo que pasa con una animación hecha
-     de seis imágenes sueltas. -->
-<section id="mantenimiento" class="secuencia" aria-labelledby="secuencia-h">
-  <div class="secuencia-alto">
-    <div class="secuencia-fija">
-      <div class="wrap secuencia-cuerpo">
-
-        <div class="secuencia-texto">
-          <span class="eyebrow">La hora que no ves</span>
-          <h2 id="secuencia-h">Qué le pasa a tu equipo mientras esperas.</h2>
-
-          <ol class="secuencia-pasos">
-            <li data-paso="0"><b>Llega y se abre</b><span>Salen los tornillos de la tapa, con la punta que le corresponde a cada uno.</span></li>
-            <li data-paso="1"><b>Fuera la tapa</b><span>Aparece lo de adentro: ventiladores, disipador, disco y batería.</span></li>
-            <li data-paso="2"><b>Ahí está el problema</b><span>El polvo tapa las aletas del disipador. El aire caliente deja de salir.</span></li>
-            <li data-paso="3"><b>Limpieza</b><span>Aire a presión y pincel antiestático, ventilador por ventilador.</span></li>
-            <li data-paso="4"><b>Pasta térmica nueva</b><span>Se retira la vieja, que ya está seca, y se aplica pasta fresca al procesador.</span></li>
-            <li data-paso="5"><b>Se cierra y se prueba</b><span>Vuelve la tapa, enciende, y se mira la temperatura con el equipo trabajando.</span></li>
-          </ol>
-
-          <p class="secuencia-pie">Entre 40 y 60 minutos. Te lo devuelvo encendido y te cuento qué encontré.</p>
-        </div>
-
-        <div class="secuencia-lienzo">
-          <div class="secuencia-rail" aria-hidden="true"><span></span></div>
-
-          <svg viewBox="0 0 620 460" class="maq" role="img" aria-labelledby="maq-t maq-d">
-            <title id="maq-t">Un mantenimiento, paso a paso</title>
-            <desc id="maq-d">El portátil se destapa, se le quita el polvo del disipador y los
-              ventiladores, se le cambia la pasta térmica del procesador y se cierra otra vez.</desc>
-
-            <!-- El chasis, que está en los seis cuadros -->
-            <rect x="40" y="40" width="540" height="380" rx="26" fill="#12222C" stroke="#24404E" stroke-width="2"/>
-            <rect x="62" y="62" width="496" height="336" rx="18" fill="#0E1A22" stroke="#1E3642" stroke-width="1.5"/>
-
-            <!-- Lo de adentro: aparece cuando sale la tapa -->
-            <g class="capa adentro">
-              <rect x="88" y="250" width="230" height="110" rx="12" fill="#162A35" stroke="#2A4A5A" stroke-width="1.5"/>
-              <rect x="104" y="266" width="60" height="78" rx="6" fill="#1C3542"/>
-              <rect x="172" y="266" width="60" height="78" rx="6" fill="#1C3542"/>
-              <rect x="240" y="266" width="62" height="78" rx="6" fill="#1C3542"/>
-              <rect x="88" y="96" width="150" height="76" rx="10" fill="#162A35" stroke="#2A4A5A" stroke-width="1.5"/>
-              <circle cx="163" cy="134" r="24" fill="none" stroke="#2A4A5A" stroke-width="1.5"/>
-              <rect x="258" y="100" width="132" height="24" rx="5" fill="#162A35" stroke="#2A4A5A" stroke-width="1.5"/>
-              <rect x="258" y="136" width="132" height="24" rx="5" fill="#162A35" stroke="#2A4A5A" stroke-width="1.5"/>
-
-              <!-- El disipador: el tubo que va del procesador al ventilador -->
-              <path d="M372 250 L372 190 Q372 172 390 172 L470 172" fill="none" stroke="#12B8A6" stroke-width="14" stroke-linecap="round" opacity=".5"/>
-              <path d="M372 250 L372 190 Q372 172 390 172 L470 172" fill="none" stroke="#12B8A6" stroke-width="5" stroke-linecap="round"/>
-              <g class="aletas" stroke="#2A4A5A" stroke-width="2">
-                <path d="M408 154v36M422 154v36M436 154v36M450 154v36M464 154v36"/>
-              </g>
-
-              <!-- El ventilador -->
-              <circle cx="470" cy="250" r="62" fill="#162A35" stroke="#2A4A5A" stroke-width="1.5"/>
-              <circle cx="470" cy="250" r="50" fill="#0E1A22" stroke="#24404E" stroke-width="1.5"/>
-              <g class="aspas" fill="none" stroke="#12B8A6" stroke-width="4" stroke-linecap="round" opacity=".85">
-                <path d="M470 250 C487 231 497 228 504 235 C489 238 482 243 470 250"/>
-                <path d="M470 250 C489 267 492 277 485 284 C482 268 477 261 470 250"/>
-                <path d="M470 250 C451 269 441 272 434 265 C450 262 457 257 470 250"/>
-                <path d="M470 250 C451 233 448 223 455 216 C458 232 463 239 470 250"/>
-              </g>
-              <circle cx="470" cy="250" r="10" fill="#12B8A6"/>
-
-              <!-- El procesador y su pasta -->
-              <rect x="336" y="250" width="72" height="72" rx="8" fill="#1C3542" stroke="#2A4A5A" stroke-width="1.5"/>
-              <g class="pasta-vieja">
-                <rect x="352" y="266" width="40" height="40" rx="4" fill="#7E7468"/>
-                <g stroke="#5E564C" stroke-width="1.6" fill="none">
-                  <path d="M356 276h14l6 8-8 10M382 270l-6 12 10 6M360 296l8-4"/>
-                </g>
-              </g>
-              <g class="pasta-nueva">
-                <rect x="352" y="266" width="40" height="40" rx="4" fill="#C9D6DA"/>
-                <circle cx="372" cy="286" r="9" fill="#E8EFF1"/>
-              </g>
-            </g>
-
-            <!-- El polvo: se ve en cuanto se abre y se va con la limpieza -->
-            <g class="capa polvo" fill="#8A7F6E">
-              <circle cx="415" cy="160" r="4"/><circle cx="429" cy="176" r="3.2"/>
-              <circle cx="443" cy="158" r="3.6"/><circle cx="457" cy="178" r="4.2"/>
-              <circle cx="466" cy="160" r="3"/><circle cx="436" cy="192" r="3.4"/>
-              <circle cx="452" cy="222" r="4"/><circle cx="488" cy="228" r="3.4"/>
-              <circle cx="500" cy="262" r="4.4"/><circle cx="482" cy="290" r="3.6"/>
-              <circle cx="446" cy="284" r="3"/><circle cx="430" cy="246" r="3.8"/>
-              <circle cx="398" cy="176" r="3"/><circle cx="470" cy="200" r="3.2"/>
-            </g>
-
-            <!-- La tapa, que sale en el cuadro 2 y vuelve en el 6 -->
-            <g class="capa tapa">
-              <rect x="62" y="62" width="496" height="336" rx="18" fill="#162934" stroke="#2A4A5A" stroke-width="2"/>
-              <rect x="150" y="120" width="320" height="14" rx="7" fill="#1E3642"/>
-              <rect x="150" y="152" width="220" height="14" rx="7" fill="#1E3642"/>
-              <g fill="#223E4C">
-                <rect x="150" y="250" width="150" height="90" rx="10"/>
-                <rect x="330" y="250" width="140" height="90" rx="10"/>
-              </g>
-            </g>
-
-            <!-- Los tornillos: salen en el cuadro 1 -->
-            <g class="capa tornillos" fill="#3C5C6B">
-              <circle class="t" cx="86" cy="86" r="7"/>
-              <circle class="t" cx="534" cy="86" r="7"/>
-              <circle class="t" cx="86" cy="374" r="7"/>
-              <circle class="t" cx="534" cy="374" r="7"/>
-              <circle class="t" cx="310" cy="86" r="7"/>
-              <circle class="t" cx="310" cy="374" r="7"/>
-            </g>
-
-            <!-- El termómetro, que baja cuando el trabajo está hecho -->
-            <g class="capa termo">
-              <rect x="404" y="352" width="152" height="46" rx="14" fill="#0B161D" stroke="#24404E" stroke-width="1.5"/>
-              <text class="termo-num termo-antes" x="480" y="383" text-anchor="middle">86°C</text>
-              <text class="termo-num termo-despues" x="480" y="383" text-anchor="middle">54°C</text>
-            </g>
-          </svg>
-
-          <p class="secuencia-nota" aria-hidden="true">Sigue bajando</p>
-        </div>
-
+    <span class="mono eb">Servicios</span>
+    <h2 class="h">¿Qué quieres reiniciar?</h2>
+    <p class="sec-lead mut">Un solo lugar para las dos pantallas que más usas. Cada servicio dice qué le hago; el valor te lo doy después de revisarlo.</p>
+    <div class="servicios">
+      <div class="card reveal" id="computador">
+        <div class="card-head"><h3 class="h">Computador</h3><span class="mono eb">En tu conjunto</span></div>
+        <div class="fila"><img src="img/svc-portatil.jpg" alt="Portátil abierto sobre la mesa de trabajo durante un mantenimiento" width="760" height="420" loading="lazy" decoding="async"><div><h4 class="h">Portátil</h4><p>Desarme, limpieza, pasta térmica, drivers y arranque.</p><div class="chips"><span class="chip">40 a 60 min</span><span class="chip">Garantía 8 días</span></div></div><a class="link" data-wa data-msg="Hola Kevin, quiero un mantenimiento para mi portátil.">Pedir →</a></div>
+        <div class="fila"><img src="img/svc-torre.jpg" alt="Ventilador de una tarjeta dentro de una torre de escritorio" width="760" height="420" loading="lazy" decoding="async"><div><h4 class="h">Torre / escritorio</h4><p>Limpieza a fondo, ventiladores, pasta y optimización.</p><div class="chips"><span class="chip">40 a 60 min</span><span class="chip">Garantía 8 días</span></div></div><a class="link" data-wa data-msg="Hola Kevin, quiero un mantenimiento para mi torre de escritorio.">Pedir →</a></div>
+        <div class="fila"><img src="img/svc-software.jpg" alt="Teclado de computador iluminado" width="760" height="420" loading="lazy" decoding="async"><div><h4 class="h">Solo software</h4><p>Sin abrirlo: basura fuera, actualizaciones y antivirus.</p><div class="chips"><span class="chip">30 a 40 min</span><span class="chip">Sin abrir</span></div></div><a class="link" data-wa data-msg="Hola Kevin, quiero el servicio de solo software para mi computador.">Pedir →</a></div>
+      </div>
+      <div class="card reveal" id="radios">
+        <div class="card-head"><h3 class="h">Radio del carro</h3><span class="mono eb">En el parqueadero</span></div>
+        <div class="fila"><img src="img/radio-fabrica.jpg" alt="Radio Android de carro con la pantalla de fábrica" width="800" height="469" loading="lazy" decoding="async"><div><h4 class="h">Formateo y recuperación</h4><p>Se queda en el logo o se reinicia solo: vuelve a fábrica con respaldo.</p><div class="chips"><span class="chip">Respaldo antes</span><span class="chip">Volante intacto</span></div></div><a class="link" data-wa data-msg="Hola Kevin, quiero formatear o recuperar el radio Android de mi carro.">Pedir →</a></div>
+        <div class="fila"><img src="img/radio-frontier-despues.jpg" alt="Radio de una Nissan Frontier con Android Auto y CarPlay a un toque" width="800" height="469" loading="lazy" decoding="async"><div><h4 class="h">Optimización</h4><p>Apps basura fuera, Android Auto y CarPlay con o sin cable.</p><div class="chips"><span class="chip">Android Auto</span><span class="chip">CarPlay</span></div></div><a class="link" data-wa data-msg="Hola Kevin, quiero optimizar el radio Android de mi carro (Android Auto / CarPlay).">Pedir →</a></div>
+        <div class="fila"><img src="img/radio-sandero-despues.jpg" alt="Radio de un Renault Sandero con pantalla de inicio personalizada" width="800" height="469" loading="lazy" decoding="async"><div><h4 class="h">Personalización</h4><p>Inicio nuevo con el logo de tu carro, en español y letra grande.</p><div class="chips"><span class="chip">11 estilos</span><span class="chip">En español</span></div></div><a class="link" data-wa data-msg="Hola Kevin, quiero personalizar la pantalla del radio de mi carro.">Pedir →</a></div>
       </div>
     </div>
+    <p class="nota">Todo computador incluye un chequeo de salud (disco, batería y temperaturas). En el radio saco respaldo antes de cambiar nada, por si quieres volver a como estaba.</p>
   </div>
 </section>
 
-<!-- PROCESO -->
-<section id="proceso">
+<section class="sec oscuro" id="casos">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Cómo funciona</span>
-      <h2>Cuatro pasos, todo dentro del conjunto.</h2>
-    </div>
-    <figure class="proceso-foto reveal">
-      <img src="img/portatil-abierto.jpg" alt="Dos manos con un destornillador trabajando sobre un portátil abierto, con la tapa y el juego de puntas al lado."
-           width="1400" height="1867" loading="lazy" decoding="async">
-    </figure>
-    <div class="steps">
-      <div class="step reveal"><div class="num">01</div><h4>Me escribes</h4><p>Un mensaje por WhatsApp con lo que necesitas y coordinamos la hora.</p></div>
-      <div class="step reveal"><div class="num">02</div><h4>Bajas el equipo</h4><p>Lo traes a mi apartamento o subo yo - como te quede mejor.</p></div>
-      <div class="step reveal"><div class="num">03</div><h4>Mantenimiento</h4><p>Limpieza, pasta térmica y optimización. Entre 40 y 60 minutos.</p></div>
-      <div class="step reveal"><div class="num">04</div><h4>Te lo entrego</h4><p>Encendido, funcionando y volando. Pagas al recibirlo.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- JORNADA -->
-<section id="jornada">
-  <div class="wrap reveal">
-    <div class="jornada-wrap">
-      <div class="jornada-inner">
-        <div class="txt">
-          <span class="eyebrow">Jornada del mes</span>
-          <h2>Un sábado al mes, aquí en el conjunto.</h2>
-          <p>Concentro varios equipos del conjunto en un solo día y bajo la tarifa por ser jornada. Cupos por turno, para atender a cada vecino bien y no de afán. Escríbeme y te aparto la hora.</p>
-          <div class="jornada-prices">
-            <div class="jchip"><div class="l">Dónde</div><div class="v">En tu conjunto</div></div>
-            <div class="jchip"><div class="l">Turno</div><div class="v">Una hora por equipo</div></div>
-          </div>
+    <span class="mono eb">Antes y después</span>
+    <h2 class="h" style="margin-bottom:44px">Lo que cambia, en pantalla.</h2>
+    <div class="casos">
+      <div class="cifras reveal">
+        <span class="mono">Computador · cifras de ejemplo</span>
+        <dl>
+          <div><dt>Temperatura CPU</dt><dd class="h"><s>87°</s> → <span class="o">54°C</span></dd></div>
+          <div><dt>Arranque</dt><dd class="h"><s>2:14</s> → <span class="o">24 s</span></dd></div>
+          <div><dt>Espacio liberado</dt><dd class="h o">18.3 GB</dd></div>
+        </dl>
+        <p>Las tuyas te las mido y te las muestro al entregar.</p>
+      </div>
+      <figure class="caso reveal">
+        <div class="caso-par">
+          <div><span class="tag">Antes</span><img src="img/radio-sandero-antes.jpg" alt="Radio del Renault Sandero con la pantalla de inicio de fábrica" width="800" height="469" loading="lazy" decoding="async"></div>
+          <div><span class="tag d">Después</span><img src="img/radio-sandero-despues.jpg" alt="El mismo radio del Sandero con pantalla de inicio nueva y el carro en 3D" width="800" height="469" loading="lazy" decoding="async"></div>
         </div>
-        <div class="jornada-lado">
-          <img src="img/torre-ventilador.jpg" alt="Un técnico ajustando el disipador y el ventilador dentro de una torre abierta."
-               width="1400" height="933" loading="lazy" decoding="async">
-          <a class="btn-primary" data-wa data-msg="Hola Kevin, quiero apartar un turno para la jornada del mes.">Apartar mi turno</a>
+        <figcaption><b class="h">Renault Sandero</b><span>De la pantalla genérica a su propio carro en 3D.</span></figcaption>
+      </figure>
+      <figure class="caso reveal">
+        <div class="caso-par">
+          <div><span class="tag">Antes</span><img src="img/radio-frontier-antes.jpg" alt="Radio de la Nissan Frontier con la interfaz de fábrica" width="800" height="469" loading="lazy" decoding="async"></div>
+          <div><span class="tag d">Después</span><img src="img/radio-frontier-despues.jpg" alt="El radio de la Frontier con mapa, música y Android Auto inalámbrico" width="800" height="469" loading="lazy" decoding="async"></div>
         </div>
-      </div>
+        <figcaption><b class="h">Nissan Frontier</b><span>Mapa, música y Android Auto inalámbrico a un toque.</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-
-<!-- CONFIANZA -->
-<section id="confianza">
-  <div class="wrap trust-grid">
-    <div class="reveal">
-      <div class="sec-head trust-head">
-        <span class="eyebrow">Por qué conmigo</span>
-        <h2>Un vecino que sabe de esto.</h2>
-      </div>
-      <div class="trust-list">
-        <div class="trust-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Ingeniero de sistemas</b><span>No es un curso de YouTube: es mi profesión.</span></div></div>
-        <div class="trust-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg></div><div><b>Aquí en el conjunto</b><span>Tu equipo nunca sale del edificio. Cero riesgo, cero transporte.</span></div></div>
-        <div class="trust-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Garantía de 8 días</b><span>Si algo del mantenimiento falla, lo reviso sin costo.</span></div></div>
-        <div class="trust-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></div><div><b>Tu información intacta</b><span>Cuido tus archivos. Nada se pierde en el proceso.</span></div></div>
-      </div>
-    </div>
-    <div class="signoff reveal">
-      <div class="who">
-        <div class="av">K</div>
-        <div><b>Kevin Gonzalez</b><span>Ingeniero de sistemas</span></div>
-      </div>
-      <q>Vivo aquí mismo, <span id="torreTexto">en el conjunto</span>. Trabajo con computadores todos los días y quería ofrecerles a los vecinos un servicio serio, cercano y sin vueltas. Tu equipo queda como nuevo y tú ni tienes que salir.</q>
-      <p class="signoff-link"><a href="https://kgstudio.top" target="_blank" rel="noopener">Ver mi trabajo en kgstudio.top ↗</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- PREGUNTAS -->
-<section id="preguntas">
+<section class="sec" id="estilos" style="padding-bottom:40px">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Preguntas</span>
-      <h2>Lo que todos me preguntan.</h2>
+    <div class="estilos-head">
+      <div><span class="mono eb">Personalización</span><h2 class="h">Escoge cómo se ve tu radio.</h2></div>
     </div>
+    <div class="estilos reveal"><figure class="estilo"><img src="img/estilo-cian.jpg" alt="Estilo de pantalla de radio Android Cian futurista: estado del carro, clima y accesos rápidos, en azul cian" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Cian</figcaption></figure><figure class="estilo"><img src="img/estilo-deportivo.jpg" alt="Estilo de pantalla de radio Android Deportivo rojo: velocímetro y relojes grandes, estilo tablero de carreras" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Deportivo</figcaption></figure><figure class="estilo"><img src="img/estilo-offroad.jpg" alt="Estilo de pantalla de radio Android Off-road 4x4: brújula, altitud, inclinación y presión de llantas" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Off-road 4x4</figcaption></figure><figure class="estilo"><img src="img/estilo-lujo.jpg" alt="Estilo de pantalla de radio Android Lujo café: tonos cuero y dorado, con viaje y música a la mano" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Lujo café</figcaption></figure><figure class="estilo"><img src="img/estilo-ceramica.jpg" alt="Estilo de pantalla de radio Android Cerámica cálida: tonos arena, botones suaves y letras grandes" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Cerámica</figcaption></figure><figure class="estilo"><img src="img/estilo-retro.jpg" alt="Estilo de pantalla de radio Android Retro synthwave: neón ochentero, ecualizador y velocímetro digital" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Retro</figcaption></figure></div>
+    <div class="estilos" id="masEstilos" style="margin-top:16px" hidden><figure class="estilo"><img src="img/estilo-grafito.jpg" alt="Estilo de pantalla de radio Android Grafito con CarPlay: viaje, música y clima en tarjetas, con barra de apps al lado" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Grafito</figcaption></figure><figure class="estilo"><img src="img/estilo-claro.jpg" alt="Estilo de pantalla de radio Android Claro minimal: fondo blanco, mapa y música, lo justo y nada más" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Claro</figcaption></figure><figure class="estilo"><img src="img/estilo-neon.jpg" alt="Estilo de pantalla de radio Android Neón eléctrico: morado y azul, con el carro en rayos X" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Neón</figcaption></figure><figure class="estilo"><img src="img/estilo-lima.jpg" alt="Estilo de pantalla de radio Android Verde lima: widgets oscuros con acentos verde lima y modos de manejo" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Verde lima</figcaption></figure><figure class="estilo"><img src="img/estilo-tactico.jpg" alt="Estilo de pantalla de radio Android Táctico verde: radar verde, brújula y datos del carro en un HUD" width="720" height="402" loading="lazy" decoding="async"><figcaption class="mono mut">Táctico</figcaption></figure></div>
+    <div class="estilos-pie">
+      <p class="mut" style="font-size:14px">Diseños de ejemplo. El tuyo se arma sobre el estilo que escojas, con lo que tu radio sí puede mostrar.</p>
+      <button type="button" class="link ver-mas" id="verEstilos" aria-expanded="false" aria-controls="masEstilos">Ver los 11 estilos →</button>
+    </div>
+    <p style="margin-top:22px"><a class="link" data-wa data-alt="¿Te gustó alguno? Escríbeme por correo →" data-msg="Hola Kevin, me gustó un estilo para la pantalla del radio de mi carro."><span data-rotulo>¿Te gustó alguno? Mándame el nombre y tu carro →</span></a></p>
+  </div>
+</section>
+
+<section class="sec" id="proceso" style="padding-top:40px">
+  <div class="wrap proceso">
+    <img src="img/portatil-abierto.jpg" alt="Manos con un destornillador trabajando sobre un portátil abierto" width="1400" height="1867" loading="lazy" decoding="async">
+    <div>
+      <span class="mono eb">Cómo funciona</span>
+      <h2 class="h">Cuatro pasos, sin salir del conjunto.</h2>
+      <ol class="pasos">
+        <li><span class="mono eb">01</span><h3 class="h">Me escribes</h3><p>Por WhatsApp: qué equipo o qué carro, y la hora.</p></li>
+        <li><span class="mono eb">02</span><h3 class="h">Lo reviso</h3><p>Te digo qué tiene y cuánto vale. Tú decides.</p></li>
+        <li><span class="mono eb">03</span><h3 class="h">Lo arreglo</h3><p>En mi apartamento o en el parqueadero, con respaldo primero.</p></li>
+        <li><span class="mono eb">04</span><h3 class="h">Te lo entrego</h3><p>Funcionando, con lo que hice explicado. Pagas al recibir.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="jornada" style="padding-bottom:96px">
+  <div class="wrap">
+    <div class="jornada reveal">
+      <div><span class="mono">Jornada del mes</span><h2 class="h">Un sábado al mes: computadores arriba, radios en el parqueadero.</h2><p>Junto varios vecinos el mismo día y bajo la tarifa por jornada. Cupos por turno para atender bien a cada uno.</p></div>
+      <div class="jornada-lado"><a class="btn btn-osc" data-wa data-alt="Apartar por correo" data-msg="Hola Kevin, quiero apartar un turno para la jornada del mes."><span data-rotulo>Apartar mi turno</span></a><span>Una hora por equipo o por carro.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="preguntas" style="padding-top:0">
+  <div class="wrap">
+    <span class="mono eb">Preguntas</span>
+    <h2 class="h" style="margin-bottom:36px">Lo que todos me preguntan.</h2>
     <div class="faq">
-      <details class="qa"><summary>¿Cuánto cuesta?</summary><p>Depende del equipo y de la falla, así que no pongo una lista que después no se cumpla. Escríbeme, reviso el caso y te doy el valor exacto antes de tocar nada. Preguntar no cuesta.</p></details>
-      <details class="qa"><summary>¿Pierdo mis archivos?</summary><p>No. Antes de formatear o cambiar un disco hago una copia de tus documentos, fotos y descargas, y te la entrego junto con el equipo.</p></details>
-      <details class="qa"><summary>¿Cuánto se demora?</summary><p>El mantenimiento toma entre 40 y 60 minutos. Si hay que cambiar una pieza depende del repuesto, y te aviso el tiempo estimado cuando te paso el precio.</p></details>
-      <details class="qa"><summary>¿Atienden Mac?</summary><p>Sí para software, respaldos y configuración. Para cambio de piezas trabajo sobre todo equipos Windows: si es un Mac, escríbeme y te digo de una si puedo o no.</p></details>
-      <details class="qa"><summary>¿Dan garantía?</summary><p>Sí, 8 días sobre el mantenimiento. Si algo falla por lo que hice, lo reviso sin costo. Los repuestos van con la garantía del fabricante.</p></details>
+      <div class="faq-col"><span class="mono">Computador</span><details class="qa"><summary>¿Cuánto cuesta?</summary><p>Depende del equipo y de la falla, así que no pongo una lista que después no se cumpla. Escríbeme, reviso el caso y te doy el valor exacto antes de tocar nada. Preguntar no cuesta.</p></details><details class="qa"><summary>¿Pierdo mis archivos?</summary><p>No. Antes de formatear o cambiar un disco hago una copia de tus documentos, fotos y descargas, y te la entrego junto con el equipo.</p></details><details class="qa"><summary>¿Cuánto se demora?</summary><p>El mantenimiento toma entre 40 y 60 minutos. Si hay que cambiar una pieza depende del repuesto, y te aviso el tiempo estimado cuando te paso el precio.</p></details><details class="qa"><summary>¿Atienden Mac?</summary><p>Sí para software, respaldos y configuración. Para cambio de piezas trabajo sobre todo equipos Windows: si es un Mac, escríbeme y te digo de una si puedo o no.</p></details><details class="qa"><summary>¿Dan garantía?</summary><p>Sí, 8 días sobre el mantenimiento. Si algo falla por lo que hice, lo reviso sin costo. Los repuestos van con la garantía del fabricante.</p></details></div>
+      <div class="faq-col"><span class="mono">Radio del carro</span><details class="qa"><summary>¿También arreglan radios Android de carro?</summary><p>Sí. Formateo, optimización y personalización de las pantallas Android que vienen en los carros o que se instalan después: Android Auto y CarPlay, apps basura fuera, pantalla de inicio a tu gusto y todo en español. Lo hago en el parqueadero, sin desmontar el radio.</p></details><details class="qa"><summary>¿Si formatean el radio pierdo el volante o la cámara?</summary><p>No. Antes de tocar nada saco respaldo de la configuración del carro (canbus, botones del volante y cámara de reversa) y te lo dejo funcionando igual que antes.</p></details><details class="qa"><summary>¿Funciona Android Auto sin cable?</summary><p>En muchos radios sí: lo activo y te dejo el celular conectando solo al prender el carro. Si tu radio no lo soporta, te lo digo antes de cobrarte y lo dejamos con cable.</p></details><details class="qa"><summary>¿Hay que desmontar el radio?</summary><p>No. Todo se hace desde la misma pantalla, en el parqueadero, sin quitar el radio del tablero ni tocar cables.</p></details><details class="qa"><summary>Mi radio dice Android 12, ¿es verdad?</summary><p>Muchas veces no. Varios radios muestran una versión de Android más nueva que la que tienen de verdad. Te digo cuál es la real y qué puede correr, para que sepas qué esperar de él.</p></details></div>
     </div>
   </div>
 </section>
 
-<!-- CTA FINAL -->
-<section class="final" id="contacto">
-  <div class="wrap reveal">
-    <span class="eyebrow">Agenda tu mantenimiento</span>
-    <h2>¿Tu computador anda <span class="cool">lento</span>?<br>Yo estoy a un mensaje.</h2>
-    <p>Escríbeme por WhatsApp y coordinamos. Aquí mismo, en el conjunto.</p>
-    <a class="btn-primary btn-lg" data-wa data-alt="Escribir por correo" data-msg="Hola Kevin, quiero agendar un mantenimiento de mi computador.">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.27.49-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z"/></svg>
-      <span data-rotulo>Escribir por WhatsApp</span>
-    </a>
+<section class="cierre oscuro" id="contacto">
+  <div class="wrap">
+    <h2 class="h">¿Lento el PC? ¿Raro el radio?<br><span class="o">Estoy a un mensaje.</span></h2>
+    <p>Escríbeme y coordinamos, aquí mismo en el conjunto.</p>
+    <a class="btn" data-wa data-alt="Escribir por correo" data-msg="Hola Kevin, quiero preguntar por el mantenimiento de mi computador o el radio de mi carro."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.27.49-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z"/></svg><span data-rotulo>WhatsApp 305 316 7955</span></a>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="brand">
-      <svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#12B8A6" stroke-width="11" stroke-linecap="round"><path d="M71.6 28.1 A34 34 0 1 1 48.4 28.1"/><line x1="60" y1="20" x2="60" y2="54"/></g></svg>
-      <span class="brand-text">Reinicia<small>Mantenimiento de PC</small></span>
+<!-- La dirección va escrita tal cual está en la ficha de Google Maps.
+     Google compara los dos textos: si no coinciden, no une la ficha con
+     esta página. No la "mejores" sin cambiarla también allá. -->
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div class="pie-marca">
+        <a class="marca" href="#top"><svg viewBox="0 5 120 120" aria-hidden="true"><path d="M12 90 A48 48 0 0 1 108 90" fill="none" stroke="#F2EEE8" stroke-width="12" stroke-linecap="round"/><g stroke="#F2EEE8" stroke-width="6" stroke-linecap="round"><line x1="26" y1="56" x2="33" y2="62"/><line x1="60" y1="34" x2="60" y2="44"/><line x1="94" y1="56" x2="87" y2="62"/></g><line x1="60" y1="90" x2="90" y2="50" stroke="#FF5B1F" stroke-width="11" stroke-linecap="round"/><circle cx="60" cy="90" r="11" fill="#FF5B1F"/></svg><span class="h">Reinicia</span></a>
+        <span>Computadores y pantallas. Tu PC y tu radio, a toda máquina.</span>
+        <a class="wa" data-wa data-alt="Escribir por correo" data-msg="Hola Kevin, quiero preguntar por el mantenimiento de mi computador o el radio de mi carro."><span data-rotulo>WhatsApp 305 316 7955</span></a>
+      </div>
+      <nav aria-label="Computadores"><b class="h">Computadores</b><a href="#computador">Mantenimiento de portátil</a><a href="#computador">Computador de escritorio</a><a href="#computador">Solo software</a></nav>
+      <nav aria-label="Radios de carro"><b class="h">Radios de carro</b><a href="#radios">Formateo y recuperación</a><a href="#radios">Android Auto y CarPlay</a><a href="#estilos">Personalizar pantalla</a></nav>
+      <nav aria-label="Reinicia"><b class="h">Reinicia</b><a href="#casos">Casos</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a></nav>
     </div>
-    <div class="foot-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#incluye">Qué incluye</a>
-      <a href="#jornada">Jornada</a>
-      <a href="#contacto">Contacto</a>
-    </div>
-    <!-- La dirección va escrita tal cual está en la ficha de Google Maps.
-         Google compara los dos textos: si no coinciden, no une la ficha con
-         esta página. No la "mejores" sin cambiarla también allá. -->
-    <div class="foot-by">
-      reinicia.kgstudio.top · un servicio de
-      <a href="https://kgstudio.top" target="_blank" rel="noopener author">Kevin Gonzalez</a>,
-      ingeniero de sistemas - para los vecinos del conjunto.
-      <br>
+    <div class="pie-bajo">
       <span class="foot-nap">kgstudio · Calle 155 #14-80, Bogotá D.C., Colombia</span>
+      <span>Un servicio de <a href="https://kgstudio.top" target="_blank" rel="noopener author">Kevin Gonzalez</a>, ingeniero de sistemas</span>
     </div>
   </div>
 </footer>
+
+<div class="flota" aria-hidden="false">
+  <div><b>¿Lento el PC o raro el radio?</b><span>Te respondo por WhatsApp</span></div>
+  <a class="btn" data-wa data-alt="Correo" data-msg="Hola Kevin, quiero preguntar por el mantenimiento de mi computador o el radio de mi carro."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.09.2-.14.32-.27.49-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.06.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.31.07.11.07.63-.17 1.31z"/></svg><span data-rotulo>Escribir</span></a>
+</div>
 
 <script src="datos.js" defer></script>
 <script src="main.js" defer></script>
