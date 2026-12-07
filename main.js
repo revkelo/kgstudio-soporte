@@ -235,10 +235,12 @@ $$('.pills[data-filtra]').forEach((grupo) => {
   $$('[data-captura]').forEach((enlace) => enlace.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    const ampliacion = enlace.dataset.capturaOriginal;
     titulo.textContent = enlace.dataset.captura;
     imagen.alt = 'Captura del radio · ' + enlace.dataset.captura;
+    vista.classList.toggle('resultado', Boolean(ampliacion));
     imagen.src = enlace.href;
-    original.href = enlace.href;
+    original.href = ampliacion || enlace.href;
     ajustarZoom(false);
     dialogo.showModal();
   }));

@@ -675,7 +675,12 @@ button { font: inherit; color: inherit; }
 .ia-cols p { margin: 0; }
 .caso-tablet { max-width: 1052px; padding: 14px; margin: 0 auto; }
 .caso-tablet .ba { border-radius: 12px; }
-.caso-tablet .ba img, .captura-vista img { filter: url(#nitidez-captura); }
+.caso-tablet .ba-antes, .captura-vista:not(.resultado) img { filter: url(#nitidez-captura); }
+.caso-resultado { max-width: 1024px; margin: 0 auto 32px; }
+.caso-resultado h2 { margin-bottom: 14px; font-size: clamp(24px, 4vw, 42px); }
+.resultado-imagen { display: block; cursor: zoom-in; text-decoration: none; }
+.resultado-imagen img { width: 100%; height: auto; border-radius: 12px; }
+.resultado-accion { display: block; margin-top: 8px; text-align: right; color: var(--naranja); font-weight: 700; }
 .captura-dlg {
   border: 0; border-radius: 18px; padding: 16px; color: var(--hueso); background: var(--asfalto);
   width: min(calc(100% - 24px), 1056px); max-height: calc(100% - 24px);
@@ -687,6 +692,7 @@ button { font: inherit; color: inherit; }
 .captura-vista { max-height: 65dvh; overflow: auto; background: #000; }
 .captura-vista img { width: 100%; height: auto; }
 .captura-vista.zoom img { width: 1024px; max-width: none; }
+.captura-vista.zoom.resultado img { width: 1536px; }
 .captura-pie { margin-top: 12px; }
 .captura-pie a { color: var(--naranja); }
 @media (max-width: 760px) { .caso-tablet { padding: 8px; } }

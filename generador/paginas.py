@@ -354,6 +354,21 @@ PAGINAS[u] = documento(u, 'Estilos de pantalla para radio Android | Reinicia', d
     imagen_alt='Cian futurista, diseño de ejemplo de una pantalla para radio Android')
 
 # ── Casos ──────────────────────────────────────────────────────────────
+ANCHO_RESULTADO = (480, 800, 1024)
+
+
+def ruta_resultado(src, ancho=2048):
+    return f'/img/webp/{Path(src).stem}-nitido-{ancho}.webp'
+
+
+def foto_resultado(src, alt, clase='', *, lazy=False):
+    fuentes = ', '.join(f'{ruta_resultado(src, ancho)} {ancho}w' for ancho in ANCHO_RESULTADO)
+    carga = 'loading="lazy"' if lazy else 'fetchpriority="high"'
+    clase_attr = f' class="{clase}"' if clase else ''
+    return (f'<img{clase_attr} src="{ruta_resultado(src, 1024)}" srcset="{fuentes}"'
+            f' sizes="{FOTO_CASO}" width="1024" height="600" alt="{E(alt)}" {carga} decoding="async">')
+
+
 CASOS = {
     'sandero': dict(url='/casos/renault-sandero/', nombre='Renault Sandero', h1='Caso: radio Android del Renault Sandero',
         desc='Caso real: radio Android de un Renault Sandero con pantalla de inicio propia, el carro en 3D y canbus configurado. Antes y después.',
@@ -374,6 +389,9 @@ CASOS = {
 }
 for k, n, dd, antes, despues, texto in A.CASOS:
     c = CASOS[k]
+    alt_resultado = f'Pantalla del {n} después del trabajo'
+    enlace_resultado = (f'href="{ruta_resultado(despues)}" data-captura="Después"'
+                        f' data-captura-original="{ruta_foto(despues, detalle=True)}"')
     msg = f'Hola Kevin, vi el caso del {n} y quiero saber qué se puede hacer con el radio de mi carro.'
     migas = [INICIO, ('Casos', '/#casos'), (c['nombre'], c['url'])]
     cuerpo = f'''<section class="pag-hero pag-hero-corto">
@@ -390,10 +408,17 @@ for k, n, dd, antes, despues, texto in A.CASOS:
       <feConvolveMatrix order="3" kernelMatrix="0 -.125 0 -.125 1.5 -.125 0 -.125 0" edgeMode="duplicate" preserveAlpha="true"/>
     </filter>
   </svg>
+  <figure class="caso-resultado">
+    <figcaption><h2 class="k">Así quedó</h2></figcaption>
+    <a class="resultado-imagen" {enlace_resultado} aria-label="Ampliar el después del {n}">
+      {foto_resultado(despues, alt_resultado)}
+      <span class="resultado-accion">Ampliar imagen</span>
+    </a>
+  </figure>
   <div class="tablet caso-tablet">
     <div class="ba" style="--corte:52%">
-      {foto(despues, f'Radio del {n} después del trabajo', 'ba-despues', lazy=False, sizes=FOTO_CASO, detalle=True)}
-      {foto(antes, f'Radio del {n} antes del trabajo', 'ba-antes', lazy=False, sizes=FOTO_CASO, alta=False, detalle=True)}
+      {foto_resultado(despues, alt_resultado, 'ba-despues', lazy=True)}
+      {foto(antes, f'Radio del {n} antes del trabajo', 'ba-antes', detalle=True, sizes=FOTO_CASO)}
       <span class="ba-linea" aria-hidden="true"><i>⇆</i></span>
       <span class="tag">Antes</span><span class="tag d">Después</span>
       <input class="ba-rango" type="range" min="0" max="100" value="52" aria-label="Mover para comparar antes y después">
@@ -402,7 +427,7 @@ for k, n, dd, antes, despues, texto in A.CASOS:
   <p class="comp-texto" id="compTexto">{texto}</p>
   <div class="capturas-links">
     <a class="link" href="{ruta_foto(antes, detalle=True)}" data-captura="Antes">Ampliar el antes</a>
-    <a class="link" href="{ruta_foto(despues, detalle=True)}" data-captura="Después">Ampliar el después</a>
+    <a class="link" {enlace_resultado}>Ampliar el después</a>
   </div>
   <dialog class="captura-dlg" aria-labelledby="captura-titulo">
     <div class="captura-cab">
