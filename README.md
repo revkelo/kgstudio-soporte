@@ -25,7 +25,7 @@ WhatsApp y abre un error de WhatsApp es peor que no tenerlo.
 Esta es la página que tiene que aparecer cuando alguien busca "mantenimiento de
 computadores Bogotá". El marcado del `<head>` declara el negocio con el mismo
 `@id` que `kgstudio.top` y con el mismo nombre y dirección que la ficha de Google
-Business: **kgstudio · Calle 155 #14-80, Bogotá D.C.** Los tres textos -ficha,
+Business: **kgstudio · Calle 155 #14-80, Bogotá D.C., Colombia** Los tres textos -ficha,
 schema y pie de página- dicen exactamente lo mismo a propósito. Si cambias uno,
 cambia los tres o Google deja de unir la ficha con el sitio.
 
@@ -64,7 +64,7 @@ reducidos a 800×469), no de bancos de imágenes.
 | `main.js` | Contacto, menú, carrusel del hero, pestañas, carruseles, comparador, guías y filtros |
 | `img/` | Las fotos de PC y las capturas de radios, descargadas. Ver abajo |
 | `robots.txt` | Rastreo abierto y ruta del sitemap |
-| `sitemap.xml` | La portada, con el host canónico (`reinicia.`, no `pc.`) |
+| `sitemap.xml` | Las 16 páginas, con el host canónico (`reinicia.`, no `pc.`) |
 
 ## Las fotos
 
@@ -114,7 +114,7 @@ radios, estilos; sin autoplay y con el `<h1>` solo en el primero), cifras, cinta
 naranja, computadores en pestañas (portátil, escritorio, solo software), carrusel
 de radios, comparador antes/después que se desliza (Sandero y Frontier),
 carrusel de los 11 estilos, tabla contra un taller típico, cuatro pasos con la
-jornada del mes, guías cortas que se abren en la misma página, zona de servicio,
+jornada del mes, guías con enlaces a los artículos y resúmenes en la misma página, zona de servicio,
 preguntas con filtro, cierre naranja y pie. WhatsApp flotante en escritorio y
 barra fija abajo en celular.
 
@@ -135,3 +135,34 @@ llega a contratarte.
 ```bash
 python -m http.server 8000
 ```
+
+## Páginas internas
+
+Además de la portada hay 15 páginas, cada una en su carpeta (`/carpeta/index.html`), así Vercel las sirve con URL limpia:
+
+| Tipo | URLs |
+|---|---|
+| Computadores | `/mantenimiento-portatil/`, `/mantenimiento-computador-escritorio/`, `/formatear-computador/` |
+| Radios | `/radio-android/formateo/`, `/radio-android/android-auto-carplay-inalambrico/`, `/radio-android/personalizar-pantalla/` |
+| IA Box | `/ia-box/` (la compra el cliente; Kevin solo la configura) |
+| Catálogo | `/estilos-de-pantalla/` (solo la galería de estilos) |
+| Casos | `/casos/renault-sandero/`, `/casos/nissan-frontier/` |
+| Guías | `/guias/se-puede-personalizar-el-radio-del-carro/`, `/guias/radio-dice-android-12/`, `/guias/android-auto-inalambrico-radio-android/`, `/guias/portatil-se-calienta-y-se-apaga/`, `/guias/cada-cuanto-mantenimiento-computador/` |
+
+Ninguna lleva precios: todas dicen "te digo el valor antes de tocarlo" y tienen un botón de WhatsApp.
+
+### Cómo se generan
+
+Las páginas no se editan a mano. Salen de `generador/`:
+
+```
+python generador/paginas.py
+```
+
+Ese comando reescribe `index.html`, todas las páginas internas y `sitemap.xml`.
+
+- `generador/sitio_comun.py`: menú, pie, botones y JSON-LD del negocio, compartidos por todas las páginas.
+- `generador/inicio.py`: la portada y sus textos (servicios, casos, guías, preguntas). Las páginas internas toman de aquí sus textos, así no se desincronizan.
+- `generador/paginas.py`: las páginas internas.
+
+`.vercelignore` deja la carpeta `generador/` fuera del despliegue.
